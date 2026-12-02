@@ -425,6 +425,47 @@ FLOW_LABELS = {
 #   시니어·과거뉴스(긴 영상): 45초에서 멈추고 "전체 영상은 유튜브에서" / 할머니(쇼츠): 끝까지 보고 다른 레시피 3개.
 # 2026-11-18 사용자 "광고 들어오기 전까지 빈 광고 자리에 관련 사진 아무거나": 광고 번호가 없는 자리 →
 # 같은 사이트의 사진 있는 글 하나(사진+제목, 누르면 그 글). 광고 번호를 넣으면 자동으로 광고로 바뀜.
+# 2026-12-02 사용자 "할머니 사이트는 옛 조상들의 지혜가 담긴 책을 바탕으로 만든 레시피라는 걸 제일 위에 보여 줘야":
+# 첫 화면 맨 위 소개 띠. 책 이름 = 실제 글에 나오는 옛 책(동의보감·본초강목·컬페퍼·양생훈)
+GW_INTRO = {
+    "ko": {"eyebrow": "옛 책 속 할머니의 지혜",
+           "title": "수백 년 전 옛 의서에 적힌 음식을, 오늘 부엌에서 다시 만듭니다",
+           "text": "세계 할머니들이 전해 온 레시피를 『동의보감』·『본초강목』 같은 옛 책의 원문과 함께 소개하고, 오늘날 연구로 어디까지 확인됐는지도 알려 드려요.",
+           "books": [["동의보감", "조선"], ["본초강목", "명나라"], ["컬페퍼 약초서", "영국"], ["양생훈", "일본"]]},
+    "ja": {"eyebrow": "古い書物に残る、おばあちゃんの知恵",
+           "title": "何百年も前の医書に記された食べものを、今日の台所でもう一度",
+           "text": "世界のおばあちゃんが受け継いできたレシピを、『東医宝鑑』『本草綱目』などの原文とあわせて紹介し、今の研究でどこまで確かめられているかもお伝えします。",
+           "books": [["東医宝鑑", "朝鮮"], ["本草綱目", "明"], ["カルペパーの薬草書", "英国"], ["養生訓", "日本"]]},
+    "en": {"eyebrow": "Grandma's wisdom, written in old books",
+           "title": "Foods recorded in centuries-old medical classics, cooked again in today's kitchen",
+           "text": "We pair recipes handed down by grandmothers around the world with the original words of classics like the Dongui Bogam and the Bencao Gangmu, and tell you how far modern research has confirmed them.",
+           "books": [["Dongui Bogam", "Korea"], ["Bencao Gangmu", "China"], ["Culpeper's Herbal", "England"], ["Yojokun", "Japan"]]},
+    "zh-CN": {"eyebrow": "古书里的奶奶智慧",
+              "title": "数百年前古医书里记载的食物，今天在厨房里再做一次",
+              "text": "我们把世界各地奶奶传下来的食谱，与《东医宝鉴》《本草纲目》等古书原文一起介绍，并告诉你现代研究证实到了什么程度。",
+              "books": [["东医宝鉴", "朝鲜"], ["本草纲目", "明"], ["卡尔佩珀草药书", "英国"], ["养生训", "日本"]]},
+    "zh-TW": {"eyebrow": "古書裡的奶奶智慧",
+              "title": "數百年前古醫書記載的食物，今天在廚房裡再做一次",
+              "text": "我們把世界各地奶奶傳下來的食譜，與《東醫寶鑑》《本草綱目》等古書原文一起介紹，並告訴你現代研究證實到了什麼程度。",
+              "books": [["東醫寶鑑", "朝鮮"], ["本草綱目", "明"], ["卡爾佩珀草藥書", "英國"], ["養生訓", "日本"]]},
+    "es": {"eyebrow": "La sabiduría de la abuela, escrita en libros antiguos",
+           "title": "Alimentos que recogen tratados médicos de hace siglos, cocinados de nuevo en la cocina de hoy",
+           "text": "Presentamos recetas transmitidas por abuelas de todo el mundo junto con el texto original de clásicos como el Dongui Bogam y el Bencao Gangmu, y te contamos hasta dónde las ha confirmado la investigación actual.",
+           "books": [["Dongui Bogam", "Corea"], ["Bencao Gangmu", "China"], ["Herbario de Culpeper", "Inglaterra"], ["Yōjōkun", "Japón"]]},
+    "fr": {"eyebrow": "La sagesse de grand-mère, consignée dans les livres anciens",
+           "title": "Des aliments décrits dans des traités de médecine vieux de plusieurs siècles, préparés à nouveau aujourd'hui",
+           "text": "Nous présentons des recettes transmises par des grands-mères du monde entier avec le texte original de classiques comme le Dongui Bogam et le Bencao Gangmu, et nous indiquons jusqu'où la recherche actuelle les a confirmées.",
+           "books": [["Dongui Bogam", "Corée"], ["Bencao Gangmu", "Chine"], ["Herbier de Culpeper", "Angleterre"], ["Yōjōkun", "Japon"]]},
+    "de": {"eyebrow": "Omas Weisheit, aufgeschrieben in alten Büchern",
+           "title": "Speisen aus jahrhundertealten Heilkunde-Klassikern, heute neu gekocht",
+           "text": "Wir stellen Rezepte, die Großmütter in aller Welt weitergegeben haben, zusammen mit dem Originaltext von Klassikern wie dem Dongui Bogam und dem Bencao Gangmu vor und sagen, wie weit die heutige Forschung sie bestätigt.",
+           "books": [["Dongui Bogam", "Korea"], ["Bencao Gangmu", "China"], ["Culpepers Kräuterbuch", "England"], ["Yōjōkun", "Japan"]]},
+    "ru": {"eyebrow": "Бабушкина мудрость из старинных книг",
+           "title": "Блюда из медицинских трактатов многовековой давности — снова на сегодняшней кухне",
+           "text": "Мы рассказываем о рецептах, которые бабушки по всему миру передавали из поколения в поколение, вместе с оригинальным текстом таких трудов, как «Тоный погам» и «Бэньцао ганму», и о том, насколько их подтверждают современные исследования.",
+           "books": [["Тоный погам", "Корея"], ["Бэньцао ганму", "Китай"], ["Травник Калпепера", "Англия"], ["Ёдзёкун", "Япония"]]},
+}
+
 PROMO_LABELS = {"ko": "이런 이야기도 있어요", "ja": "こちらもどうぞ", "en": "You might also like",
                 "zh-CN": "推荐阅读", "zh-TW": "推薦閱讀", "es": "También te puede interesar",
                 "fr": "À découvrir aussi", "de": "Auch interessant", "ru": "Вам может быть интересно"}
@@ -807,6 +848,7 @@ class Builder:
                       site_videos=site_videos[:8], preview_seconds=PREVIEW_SECONDS,
                       promo_pool=[x for x in arts if x["thumb"] and not x["sample"] and not x["review"]][:24],
                       PROMO=PROMO_LABELS.get(site["lang"]) or PROMO_LABELS.get(site["lang"][:2], PROMO_LABELS["en"]),
+                      GWI=GW_INTRO.get(site["lang"]) or GW_INTRO.get(site["lang"][:2], GW_INTRO["en"]),
                       VL=VIDEO_LABELS.get(site["lang"]) or VIDEO_LABELS.get(site["lang"][:2], VIDEO_LABELS["en"]),
                       network=[dict(n, tracked_url=(n["abs"].rstrip("/") + "/" + "?utm_source=" + site["property"] + "&utm_medium=internal_referral&utm_campaign=cross_brand_202611&utm_content=site_banner") if n["abs"] else None) for n in self.network.get(site["lang"], []) if n["property"] != site["property"]],
                       by_section=by_section, today_by_section=today_by_section,

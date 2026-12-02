@@ -8,6 +8,23 @@
 {% set sec = sections[0] %}
 {% set items = by_section.get(sec.id, []) %}
 {% set today = items[0] if items else none %}
+{# 2026-12-02 사용자 "옛 조상들의 지혜가 담긴 책을 바탕으로 만든 레시피라는 걸 제일 위에": 소개 띠 + 옛 책 책등 #}
+<section class="gw-intro-band" aria-labelledby="h-intro">
+  <div class="wrap gw-intro-in">
+    <div class="gw-intro-copy">
+      <p class="gw-intro-eyebrow">{{ GWI.eyebrow }}</p>
+      <h2 class="gw-intro-title" id="h-intro">{{ GWI.title | tt }}</h2>
+      <p class="gw-intro-text">{{ GWI.text | pt }}</p>
+      <p class="gw-intro-links">
+        {% for pg in site.extra_pages or [] %}<a href="{{ url(site.base ~ '/' ~ pg.id ~ '.html') }}">{{ pg.label }} ›</a>{% endfor %}
+        <a href="{{ url(site.base ~ '/about.html') }}">{{ L.about }} ›</a>
+      </p>
+    </div>
+    <ul class="gw-books" aria-label="{{ GWI.eyebrow }}">
+      {% for b in GWI.books %}<li class="gw-book bk-{{ loop.index }}"><span class="bk-name">{{ b[0] }}</span><span class="bk-where">{{ b[1] }}</span></li>{% endfor %}
+    </ul>
+  </div>
+</section>
 {% if today %}
 <section class="gw-hero"{% if today.youtube %} style="--short-bg:url('https://i.ytimg.com/vi/{{ today.youtube }}/oar2.jpg'),url('https://i.ytimg.com/vi/{{ today.youtube }}/hqdefault.jpg')"{% endif %} aria-labelledby="h-today">
   <div class="wrap gw-hero-in">

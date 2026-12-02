@@ -1120,9 +1120,48 @@ html:has(.layout-gw) { font-size: calc(clamp(16px, 0.35vw + 14.5px, 17px) * var(
 .lang-menu .lang-link { display: block; padding: .45rem 1rem; color: inherit; text-decoration: none; font-weight: 500; }
 .lang-menu a.lang-link:hover { background: var(--soft); }
 .lang-menu .lang-link.on { font-weight: 800; color: var(--news); }
-@media (max-width: 640px) { .network-inner { overflow: visible; } .lang-pick { flex-shrink: 0; } }
+/* 사이트 링크 묶음만 옆으로 밀리고(휴대폰), 언어 버튼은 오른쪽에 고정 → 화면 밖으로 안 넘침 */
+.network-links { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .9rem; min-width: 0; }
+@media (max-width: 640px) {
+  .network-inner { flex-wrap: nowrap; overflow: visible; }
+  .network-links { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; flex: 1 1 auto; }
+  .network-links::-webkit-scrollbar { display: none; }
+  .lang-pick { flex-shrink: 0; }
+}
 .layout-gw .mast-inner { padding-block: .55rem; }
 .shell.layout-gw .brand-logo { height: 2.8rem; }
 .layout-gw .brand-name { font-size: 1.25rem; }
 .layout-gw .brand-tag { font-size: .8rem; }
 .layout-gw .topnav a { padding-block: .6rem; }
+
+/* 2026-12-02 할머니 첫 화면 맨 위 소개 띠: 옛 책을 바탕으로 한 레시피라는 것 + 옛 책 책등 4권 */
+.gw-intro-band { background: color-mix(in srgb, #c9a45c 12%, var(--card)); border-bottom: 1px solid var(--rule); margin-top: -1.5rem; }
+.gw-intro-band + .gw-hero { margin-top: 0; }
+.gw-intro-in { display: grid; gap: 1.2rem; padding-block: 1.6rem 1.5rem; align-items: center; }
+.gw-intro-eyebrow { margin: 0; font-size: .875rem; font-weight: 700; color: var(--am); }
+.gw-intro-title { font-family: var(--f-display); font-size: clamp(1.25rem, 1rem + 1vw, 1.7rem); line-height: 1.35; letter-spacing: -.01em; margin: .35rem 0 .5rem; max-width: 26em; text-wrap: balance; }
+.gw-intro-text { margin: 0 0 .7rem; color: var(--muted); font-size: .95rem; line-height: 1.7; max-width: 42em; }
+.gw-intro-links { margin: 0; display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; font-size: .9rem; font-weight: 700; }
+.gw-intro-links a { color: var(--news); text-decoration: none; }
+.gw-intro-links a:hover { text-decoration: underline; }
+.gw-books { list-style: none; margin: 0; padding: 0 0 0 .2rem; display: flex; align-items: flex-end; gap: .35rem; justify-content: flex-start; }
+.gw-book { writing-mode: vertical-rl; text-orientation: mixed; display: flex; align-items: center; justify-content: space-between; gap: .6rem;
+  width: 2.9rem; min-height: 10.5rem; padding: .7rem 0; border-radius: 3px 3px 2px 2px; color: #f3ead6; font-family: var(--f-display);
+  box-shadow: inset 0 .45rem 0 -.35rem rgba(243,234,214,.55), inset 0 -.45rem 0 -.35rem rgba(243,234,214,.55), 2px 3px 6px rgba(0,0,0,.18); }
+.gw-book .bk-name { font-size: .95rem; font-weight: 700; letter-spacing: .04em; white-space: nowrap; }
+.gw-book .bk-where { font-size: .72rem; opacity: .85; white-space: nowrap; }
+.gw-book.bk-1 { background: #3e5a3a; }
+.gw-book.bk-2 { background: #7b3a2c; min-height: 11.2rem; }
+.gw-book.bk-3 { background: #2f3f5e; min-height: 9.8rem; }
+.gw-book.bk-4 { background: #6e5a2b; min-height: 10.2rem; }
+@media (min-width: 760px) {
+  .gw-intro-in { grid-template-columns: minmax(0, 1fr) auto; gap: 2.5rem; }
+}
+@media (max-width: 759px) {
+  .gw-intro-in { padding-block: 1.1rem 1.1rem; }
+  .gw-intro-text { font-size: .9rem; }
+  .gw-books { gap: .3rem; }
+  .gw-book { width: 2.4rem; min-height: 7.6rem; padding: .5rem 0; }
+  .gw-book.bk-2 { min-height: 8.2rem; } .gw-book.bk-3 { min-height: 7rem; } .gw-book.bk-4 { min-height: 7.3rem; }
+  .gw-book .bk-name { font-size: .8rem; } .gw-book .bk-where { display: none; }
+}

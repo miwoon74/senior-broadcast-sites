@@ -69,8 +69,8 @@
   {% if network %}
   <nav class="network" aria-label="{{ L.network }}">
     <div class="wrap network-inner">
-      <span class="network-label">{{ L.network }}</span>
-      {% for n in network %}<a class="network-link net-{{ n.property }}" href="{{ n.tracked_url if n.tracked_url else (n.abs if n.abs else url(n.rel)) }}">{% if n.icon %}<img src="{{ asset(n.icon) }}" alt="" width="20" height="20">{% endif %}{{ n.name }}</a>{% endfor %}
+      <span class="network-links"><span class="network-label">{{ L.network }}</span>
+      {% for n in network %}<a class="network-link net-{{ n.property }}" href="{{ n.tracked_url if n.tracked_url else (n.abs if n.abs else url(n.rel)) }}">{% if n.icon %}<img src="{{ asset(n.icon) }}" alt="" width="20" height="20">{% endif %}{{ n.name }}</a>{% endfor %}</span>
       {% if lang_sites and lang_sites|length > 1 %}
       {# 2026-12-02 사용자 "헤더가 엉망": 언어 바꾸기 줄을 따로 두지 않고 위 어두운 줄 오른쪽에 펼침 목록으로 #}
       {% set alt_by_lang = {} %}{% if a is defined and a.alternates %}{% for x in a.alternates %}{% set _ = alt_by_lang.update({x.lang: x.url}) %}{% endfor %}{% endif %}
