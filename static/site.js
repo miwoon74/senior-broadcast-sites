@@ -169,3 +169,13 @@
     });
   })(cals[k]);
 })();
+
+/* 2026-12-02 언어 펼침 목록: 바깥을 누르거나 Esc 면 닫힘 */
+(function () {
+  document.addEventListener('click', function (e) {
+    document.querySelectorAll('details.lang-pick[open]').forEach(function (d) { if (!d.contains(e.target)) d.removeAttribute('open'); });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') document.querySelectorAll('details.lang-pick[open]').forEach(function (d) { d.removeAttribute('open'); });
+  });
+})();

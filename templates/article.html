@@ -106,7 +106,8 @@
       {% if a.sample %}<p class="sample-note">{{ L.sample }}</p>{% endif %}
       {% if a.review %}<p class="sample-note review-note">{{ a.review }}</p>{% endif %}
 
-      {% if a.photo %}
+      {# 2026-12-02 사용자: 시니어 뉴스는 유튜브 영상이 있으면 위 사진이 겹침 → 영상만 #}
+      {% if a.photo and not (site.property == 'snb' and a.youtube) %}
       <figure class="story-photo">
         <img src="{{ m.src(a) }}" alt="{{ a.title }}" width="1200" height="800">
         {% if a.image_credit %}<figcaption>{{ a.image_credit }}</figcaption>{% endif %}

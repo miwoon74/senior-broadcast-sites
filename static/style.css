@@ -1109,3 +1109,20 @@ html:has(.layout-gw) { font-size: calc(clamp(16px, 0.35vw + 14.5px, 17px) * var(
 @media (min-width: 760px) {
   .gw-hero-in { grid-template-columns: minmax(0, 16rem) minmax(0, 1fr); }
 }
+
+/* 2026-12-02 할머니 머리 정리: 언어 바꾸기 = 위 어두운 줄 오른쪽 펼침 목록, 로고 줄 얇게 */
+.lang-pick { margin-left: auto; position: relative; }
+.lang-pick > summary { list-style: none; cursor: pointer; font-weight: 700; padding: .2rem .6rem; border: 1px solid color-mix(in srgb, var(--paper) 35%, transparent); border-radius: var(--radius); white-space: nowrap; }
+.lang-pick > summary::-webkit-details-marker { display: none; }
+.lang-pick > summary::after { content: " ▾"; opacity: .8; }
+.lang-pick[open] > summary { background: color-mix(in srgb, var(--paper) 14%, transparent); }
+.lang-menu { position: absolute; right: 0; top: calc(100% + .35rem); z-index: 50; list-style: none; margin: 0; padding: .35rem 0; min-width: 10rem; background: var(--card); color: var(--ink); border: 1px solid var(--rule); border-radius: var(--radius); box-shadow: 0 8px 24px rgba(0,0,0,.18); }
+.lang-menu .lang-link { display: block; padding: .45rem 1rem; color: inherit; text-decoration: none; font-weight: 500; }
+.lang-menu a.lang-link:hover { background: var(--soft); }
+.lang-menu .lang-link.on { font-weight: 800; color: var(--news); }
+@media (max-width: 640px) { .network-inner { overflow: visible; } .lang-pick { flex-shrink: 0; } }
+.layout-gw .mast-inner { padding-block: .55rem; }
+.shell.layout-gw .brand-logo { height: 2.8rem; }
+.layout-gw .brand-name { font-size: 1.25rem; }
+.layout-gw .brand-tag { font-size: .8rem; }
+.layout-gw .topnav a { padding-block: .6rem; }
