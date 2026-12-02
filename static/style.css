@@ -1134,34 +1134,32 @@ html:has(.layout-gw) { font-size: calc(clamp(16px, 0.35vw + 14.5px, 17px) * var(
 .layout-gw .brand-tag { font-size: .8rem; }
 .layout-gw .topnav a { padding-block: .6rem; }
 
-/* 2026-12-02 할머니 첫 화면 맨 위 소개 띠: 옛 책을 바탕으로 한 레시피라는 것 + 옛 책 책등 4권 */
-.gw-intro-band { background: color-mix(in srgb, #c9a45c 12%, var(--card)); border-bottom: 1px solid var(--rule); margin-top: -1.5rem; }
+/* 2026-12-02 할머니 첫 화면 맨 위 소개 띠: 옛 의서 5권(얼마나 좋은 책인지) + 책마다 실제 원문 예시(재료·효능) */
+.gw-intro-band { background: color-mix(in srgb, #c9a45c 12%, var(--card)); border-bottom: 1px solid var(--rule); margin-top: -1.5rem; padding-block: 1.5rem 1.6rem; }
 .gw-intro-band + .gw-hero { margin-top: 0; }
-.gw-intro-in { display: grid; gap: 1.2rem; padding-block: 1.6rem 1.5rem; align-items: center; }
-.gw-intro-eyebrow { margin: 0; font-size: .875rem; font-weight: 700; color: var(--am); }
-.gw-intro-title { font-family: var(--f-display); font-size: clamp(1.25rem, 1rem + 1vw, 1.7rem); line-height: 1.35; letter-spacing: -.01em; margin: .35rem 0 .5rem; max-width: 26em; text-wrap: balance; }
-.gw-intro-text { margin: 0 0 .7rem; color: var(--muted); font-size: .95rem; line-height: 1.7; max-width: 42em; }
-.gw-intro-links { margin: 0; display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; font-size: .9rem; font-weight: 700; }
-.gw-intro-links a { color: var(--news); text-decoration: none; }
-.gw-intro-links a:hover { text-decoration: underline; }
-.gw-books { list-style: none; margin: 0; padding: 0 0 0 .2rem; display: flex; align-items: flex-end; gap: .35rem; justify-content: flex-start; }
-.gw-book { writing-mode: vertical-rl; text-orientation: mixed; display: flex; align-items: center; justify-content: space-between; gap: .6rem;
-  width: 2.9rem; min-height: 10.5rem; padding: .7rem 0; border-radius: 3px 3px 2px 2px; color: #f3ead6; font-family: var(--f-display);
-  box-shadow: inset 0 .45rem 0 -.35rem rgba(243,234,214,.55), inset 0 -.45rem 0 -.35rem rgba(243,234,214,.55), 2px 3px 6px rgba(0,0,0,.18); }
-.gw-book .bk-name { font-size: .95rem; font-weight: 700; letter-spacing: .04em; white-space: nowrap; }
-.gw-book .bk-where { font-size: .72rem; opacity: .85; white-space: nowrap; }
-.gw-book.bk-1 { background: #3e5a3a; }
-.gw-book.bk-2 { background: #7b3a2c; min-height: 11.2rem; }
-.gw-book.bk-3 { background: #2f3f5e; min-height: 9.8rem; }
-.gw-book.bk-4 { background: #6e5a2b; min-height: 10.2rem; }
-@media (min-width: 760px) {
-  .gw-intro-in { grid-template-columns: minmax(0, 1fr) auto; gap: 2.5rem; }
+.gw-intro-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: .6rem 2rem; margin-bottom: 1.1rem; }
+.gw-intro-eyebrow { flex-basis: 100%; margin: 0; font-size: .875rem; font-weight: 700; color: var(--am); }
+.gw-intro-title { font-family: var(--f-display); font-size: clamp(1.2rem, .95rem + 1vw, 1.65rem); line-height: 1.35; letter-spacing: -.01em; margin: 0; max-width: 28em; text-wrap: balance; flex: 1 1 22rem; }
+.gw-stats { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .3rem 1.3rem; font-size: .875rem; color: var(--muted); }
+.gw-stats b { font-family: var(--f-display); font-size: 1.6rem; line-height: 1; color: var(--news); margin-right: .15rem; }
+.gw-classics { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .75rem; }
+.gw-classic { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius); overflow: hidden; }
+.gc-head { display: flex; flex-direction: column; gap: .15rem; padding: .7rem .85rem .65rem; color: #f5ecd7; }
+.bk-1 .gc-head { background: #3e5a3a; } .bk-2 .gc-head { background: #7b3a2c; } .bk-3 .gc-head { background: #5b4630; }
+.bk-4 .gc-head { background: #2f3f5e; } .bk-5 .gc-head { background: #6e5a2b; }
+.gc-name { font-family: var(--f-display); font-weight: 700; font-size: 1.08rem; line-height: 1.25; }
+.gc-meta { font-size: .8125rem; opacity: .9; }
+.gc-why { margin: 0; padding: .7rem .85rem .6rem; font-size: .875rem; line-height: 1.55; color: var(--ink); }
+.gc-ex { margin: auto 0 0; padding: .6rem .85rem .8rem; border-top: 1px dashed var(--rule); }
+.gc-ex figcaption { font-size: .8125rem; color: var(--muted); }
+.gc-ex figcaption b { color: var(--news); }
+.gc-orig { margin: .3rem 0 .25rem; padding: 0; border: 0; font-family: "Noto Serif KR", "Noto Serif JP", "Noto Serif SC", serif; font-size: .98rem; line-height: 1.5; color: var(--ink); }
+.gc-plain { margin: 0; font-size: .8125rem; line-height: 1.55; color: var(--muted); }
+@media (max-width: 1099px) {
+  .gw-classics { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(14.5rem, 17rem); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: .4rem; scrollbar-width: thin; }
+  .gw-classic { scroll-snap-align: start; }
 }
 @media (max-width: 759px) {
-  .gw-intro-in { padding-block: 1.1rem 1.1rem; }
-  .gw-intro-text { font-size: .9rem; }
-  .gw-books { gap: .3rem; }
-  .gw-book { width: 2.4rem; min-height: 7.6rem; padding: .5rem 0; }
-  .gw-book.bk-2 { min-height: 8.2rem; } .gw-book.bk-3 { min-height: 7rem; } .gw-book.bk-4 { min-height: 7.3rem; }
-  .gw-book .bk-name { font-size: .8rem; } .gw-book .bk-where { display: none; }
+  .gw-intro-band { padding-block: 1.1rem 1.1rem; }
+  .gw-stats b { font-size: 1.3rem; }
 }

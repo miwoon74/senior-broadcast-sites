@@ -10,19 +10,25 @@
 {% set today = items[0] if items else none %}
 {# 2026-12-02 사용자 "옛 조상들의 지혜가 담긴 책을 바탕으로 만든 레시피라는 걸 제일 위에": 소개 띠 + 옛 책 책등 #}
 <section class="gw-intro-band" aria-labelledby="h-intro">
-  <div class="wrap gw-intro-in">
-    <div class="gw-intro-copy">
+  <div class="wrap">
+    <div class="gw-intro-head">
       <p class="gw-intro-eyebrow">{{ GWI.eyebrow }}</p>
       <h2 class="gw-intro-title" id="h-intro">{{ GWI.title | tt }}</h2>
-      <p class="gw-intro-text">{{ GWI.text | pt }}</p>
-      <p class="gw-intro-links">
-        {% for pg in site.extra_pages or [] %}<a href="{{ url(site.base ~ '/' ~ pg.id ~ '.html') }}">{{ pg.label }} ›</a>{% endfor %}
-        <a href="{{ url(site.base ~ '/about.html') }}">{{ L.about }} ›</a>
-      </p>
+      <ul class="gw-stats">{% for n in GWI.stats %}<li><b>{{ n[0] }}</b> {{ n[1] }}</li>{% endfor %}</ul>
     </div>
-    <ul class="gw-books" aria-label="{{ GWI.eyebrow }}">
-      {% for b in GWI.books %}<li class="gw-book bk-{{ loop.index }}"><span class="bk-name">{{ b[0] }}</span><span class="bk-where">{{ b[1] }}</span></li>{% endfor %}
-    </ul>
+    <ol class="gw-classics">
+      {% for b in GWI.books %}
+      <li class="gw-classic bk-{{ loop.index }}">
+        <div class="gc-head"><span class="gc-name">{{ b[0] }}</span><span class="gc-meta">{{ b[1] }}</span></div>
+        <p class="gc-why">{{ b[2] | pt }}</p>
+        <figure class="gc-ex">
+          <figcaption>{{ GWI.ex }} · <b>{{ b[3] }}</b></figcaption>
+          <blockquote class="gc-orig">{{ b[4] }}</blockquote>
+          {% if b[5] %}<p class="gc-plain">{{ b[5] | pt }}</p>{% endif %}
+        </figure>
+      </li>
+      {% endfor %}
+    </ol>
   </div>
 </section>
 {% if today %}

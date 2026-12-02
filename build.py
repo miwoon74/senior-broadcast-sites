@@ -425,45 +425,559 @@ FLOW_LABELS = {
 #   시니어·과거뉴스(긴 영상): 45초에서 멈추고 "전체 영상은 유튜브에서" / 할머니(쇼츠): 끝까지 보고 다른 레시피 3개.
 # 2026-11-18 사용자 "광고 들어오기 전까지 빈 광고 자리에 관련 사진 아무거나": 광고 번호가 없는 자리 →
 # 같은 사이트의 사진 있는 글 하나(사진+제목, 누르면 그 글). 광고 번호를 넣으면 자동으로 광고로 바뀜.
-# 2026-12-02 사용자 "할머니 사이트는 옛 조상들의 지혜가 담긴 책을 바탕으로 만든 레시피라는 걸 제일 위에 보여 줘야":
-# 첫 화면 맨 위 소개 띠. 책 이름 = 실제 글에 나오는 옛 책(동의보감·본초강목·컬페퍼·양생훈)
+# 2026-12-02 사용자 "할머니 사이트는 옛 조상들의 지혜가 담긴 책을 바탕으로 만든 레시피라는 걸 제일 위에 — 책들이 얼마나 좋은 책인지,
+# 거기 적힌 약초·효능을 기준으로 만든 것이라는 걸 한눈에": 첫 화면 맨 위 소개 띠. 숫자·예시 원문은 노예2 GrandmaWisdom\data\classic_ledger.json
+# (2026-12-02 기준 원문 대조 149곳·재료 62가지·책 5권, verified 원문 그대로). 장부가 크게 늘면 숫자 갱신.
 GW_INTRO = {
-    "ko": {"eyebrow": "옛 책 속 할머니의 지혜",
-           "title": "수백 년 전 옛 의서에 적힌 음식을, 오늘 부엌에서 다시 만듭니다",
-           "text": "세계 할머니들이 전해 온 레시피를 『동의보감』·『본초강목』 같은 옛 책의 원문과 함께 소개하고, 오늘날 연구로 어디까지 확인됐는지도 알려 드려요.",
-           "books": [["동의보감", "조선"], ["본초강목", "명나라"], ["컬페퍼 약초서", "영국"], ["양생훈", "일본"]]},
-    "ja": {"eyebrow": "古い書物に残る、おばあちゃんの知恵",
-           "title": "何百年も前の医書に記された食べものを、今日の台所でもう一度",
-           "text": "世界のおばあちゃんが受け継いできたレシピを、『東医宝鑑』『本草綱目』などの原文とあわせて紹介し、今の研究でどこまで確かめられているかもお伝えします。",
-           "books": [["東医宝鑑", "朝鮮"], ["本草綱目", "明"], ["カルペパーの薬草書", "英国"], ["養生訓", "日本"]]},
-    "en": {"eyebrow": "Grandma's wisdom, written in old books",
-           "title": "Foods recorded in centuries-old medical classics, cooked again in today's kitchen",
-           "text": "We pair recipes handed down by grandmothers around the world with the original words of classics like the Dongui Bogam and the Bencao Gangmu, and tell you how far modern research has confirmed them.",
-           "books": [["Dongui Bogam", "Korea"], ["Bencao Gangmu", "China"], ["Culpeper's Herbal", "England"], ["Yojokun", "Japan"]]},
-    "zh-CN": {"eyebrow": "古书里的奶奶智慧",
-              "title": "数百年前古医书里记载的食物，今天在厨房里再做一次",
-              "text": "我们把世界各地奶奶传下来的食谱，与《东医宝鉴》《本草纲目》等古书原文一起介绍，并告诉你现代研究证实到了什么程度。",
-              "books": [["东医宝鉴", "朝鲜"], ["本草纲目", "明"], ["卡尔佩珀草药书", "英国"], ["养生训", "日本"]]},
-    "zh-TW": {"eyebrow": "古書裡的奶奶智慧",
-              "title": "數百年前古醫書記載的食物，今天在廚房裡再做一次",
-              "text": "我們把世界各地奶奶傳下來的食譜，與《東醫寶鑑》《本草綱目》等古書原文一起介紹，並告訴你現代研究證實到了什麼程度。",
-              "books": [["東醫寶鑑", "朝鮮"], ["本草綱目", "明"], ["卡爾佩珀草藥書", "英國"], ["養生訓", "日本"]]},
-    "es": {"eyebrow": "La sabiduría de la abuela, escrita en libros antiguos",
-           "title": "Alimentos que recogen tratados médicos de hace siglos, cocinados de nuevo en la cocina de hoy",
-           "text": "Presentamos recetas transmitidas por abuelas de todo el mundo junto con el texto original de clásicos como el Dongui Bogam y el Bencao Gangmu, y te contamos hasta dónde las ha confirmado la investigación actual.",
-           "books": [["Dongui Bogam", "Corea"], ["Bencao Gangmu", "China"], ["Herbario de Culpeper", "Inglaterra"], ["Yōjōkun", "Japón"]]},
-    "fr": {"eyebrow": "La sagesse de grand-mère, consignée dans les livres anciens",
-           "title": "Des aliments décrits dans des traités de médecine vieux de plusieurs siècles, préparés à nouveau aujourd'hui",
-           "text": "Nous présentons des recettes transmises par des grands-mères du monde entier avec le texte original de classiques comme le Dongui Bogam et le Bencao Gangmu, et nous indiquons jusqu'où la recherche actuelle les a confirmées.",
-           "books": [["Dongui Bogam", "Corée"], ["Bencao Gangmu", "Chine"], ["Herbier de Culpeper", "Angleterre"], ["Yōjōkun", "Japon"]]},
-    "de": {"eyebrow": "Omas Weisheit, aufgeschrieben in alten Büchern",
-           "title": "Speisen aus jahrhundertealten Heilkunde-Klassikern, heute neu gekocht",
-           "text": "Wir stellen Rezepte, die Großmütter in aller Welt weitergegeben haben, zusammen mit dem Originaltext von Klassikern wie dem Dongui Bogam und dem Bencao Gangmu vor und sagen, wie weit die heutige Forschung sie bestätigt.",
-           "books": [["Dongui Bogam", "Korea"], ["Bencao Gangmu", "China"], ["Culpepers Kräuterbuch", "England"], ["Yōjōkun", "Japan"]]},
-    "ru": {"eyebrow": "Бабушкина мудрость из старинных книг",
-           "title": "Блюда из медицинских трактатов многовековой давности — снова на сегодняшней кухне",
-           "text": "Мы рассказываем о рецептах, которые бабушки по всему миру передавали из поколения в поколение, вместе с оригинальным текстом таких трудов, как «Тоный погам» и «Бэньцао ганму», и о том, насколько их подтверждают современные исследования.",
-           "books": [["Тоный погам", "Корея"], ["Бэньцао ганму", "Китай"], ["Травник Калпепера", "Англия"], ["Ёдзёкун", "Япония"]]},
+ "ko": {
+  "eyebrow": "옛 책 속 할머니의 지혜",
+  "title": "모든 레시피는 이 다섯 권의 옛 의서에 적힌 재료와 효능에서 출발합니다",
+  "stats": [
+   [
+    "5",
+    "권의 옛 의서"
+   ],
+   [
+    "149",
+    "곳 원문 대조"
+   ],
+   [
+    "62",
+    "가지 재료"
+   ]
+  ],
+  "ex": "예",
+  "books": [
+   [
+    "동의보감",
+    "1613 · 조선 · 허준",
+    "조선 의학을 한데 모은 책, 유네스코 세계기록유산",
+    "생강",
+    "去痰下氣 止嘔吐 除風寒濕氣",
+    "가래를 없애고 기를 내리며, 구토를 멎게 하고 찬 기운과 습한 기운을 없앤다"
+   ],
+   [
+    "본초강목",
+    "1578 · 명 · 이시진",
+    "약재 1,892가지를 정리한 본초학의 대표서, 유네스코 세계기록유산",
+    "배",
+    "潤肺涼心，消痰降火",
+    "폐를 촉촉하게 하고 마음의 열을 식히며 가래를 삭이고 열을 내린다"
+   ],
+   [
+    "음선정요",
+    "1330 · 원 · 홀사혜",
+    "원나라 궁중 음식 담당 의관이 쓴, 음식으로 몸을 돌보는 식치서",
+    "대추",
+    "安中養脾，助經脉，生津液",
+    "속을 편안히 하고 비위를 기르며, 몸의 진액을 만든다"
+   ],
+   [
+    "컬페퍼 약초서",
+    "1653 · 영국 · 니컬러스 컬페퍼",
+    "라틴어 대신 영어로 써서 누구나 읽게 한 약초서, 지금도 다시 찍혀 나옴",
+    "타임",
+    "It is a noble strengthener of the lungs",
+    "폐를 튼튼하게 하는 훌륭한 약초다"
+   ],
+   [
+    "양생훈",
+    "1713 · 일본 · 가이바라 에키켄",
+    "80대 학자가 쓴 건강 생활서, 300년 넘게 읽혀 온 일본의 고전",
+    "무",
+    "菜中の上品なり",
+    "무는 채소 가운데 으뜸이다"
+   ]
+  ]
+ },
+ "ja": {
+  "eyebrow": "古い書物に残る、おばあちゃんの知恵",
+  "title": "すべてのレシピは、この5冊の古い医書に記された食材と効能から始まります",
+  "stats": [
+   [
+    "5",
+    "冊の古典医書"
+   ],
+   [
+    "149",
+    "か所の原文を照合"
+   ],
+   [
+    "62",
+    "種の食材"
+   ]
+  ],
+  "ex": "たとえば",
+  "books": [
+   [
+    "東医宝鑑",
+    "1613 · 朝鮮 · 許浚",
+    "朝鮮医学の集大成、ユネスコ「世界の記憶」",
+    "しょうが",
+    "去痰下氣 止嘔吐 除風寒濕氣",
+    "痰を除いて気を下ろし、吐き気を止め、冷えと湿気を除く"
+   ],
+   [
+    "本草綱目",
+    "1578 · 明 · 李時珍",
+    "1,892種の薬物をまとめた本草学の代表作、ユネスコ「世界の記憶」",
+    "梨",
+    "潤肺涼心，消痰降火",
+    "肺をうるおし、心の熱を冷まし、痰を消して熱を下げる"
+   ],
+   [
+    "飲膳正要",
+    "1330 · 元 · 忽思慧",
+    "元の宮廷で食事を担った医官が書いた、食で体を養う書",
+    "なつめ",
+    "安中養脾，助經脉，生津液",
+    "おなかを落ち着かせて胃腸を養い、体のうるおいを生む"
+   ],
+   [
+    "カルペパーの本草書",
+    "1653 · 英国 · ニコラス・カルペパー",
+    "ラテン語でなく英語で書き、誰でも読めるようにした薬草書。今も版を重ねる",
+    "タイム",
+    "It is a noble strengthener of the lungs",
+    "肺を丈夫にするすぐれた薬草である"
+   ],
+   [
+    "養生訓",
+    "1713 · 日本 · 貝原益軒",
+    "80代の学者が記した、300年以上読み継がれる健康の古典",
+    "大根",
+    "菜中の上品なり",
+    "大根は野菜の中でも上等な品である"
+   ]
+  ]
+ },
+ "en": {
+  "eyebrow": "Grandma's wisdom, written in old books",
+  "title": "Every recipe starts from the ingredients and effects recorded in these five medical classics",
+  "stats": [
+   [
+    "5",
+    "classic texts"
+   ],
+   [
+    "149",
+    "original passages checked"
+   ],
+   [
+    "62",
+    "ingredients"
+   ]
+  ],
+  "ex": "For example",
+  "books": [
+   [
+    "Dongui Bogam",
+    "1613 · Korea · Heo Jun",
+    "The great compendium of Korean medicine, on UNESCO's Memory of the World register",
+    "Ginger",
+    "去痰下氣 止嘔吐 除風寒濕氣",
+    "it clears phlegm, settles the stomach, stops vomiting and drives out cold and damp"
+   ],
+   [
+    "Bencao Gangmu",
+    "1578 · China · Li Shizhen",
+    "The landmark materia medica of 1,892 entries, on UNESCO's Memory of the World register",
+    "Pear",
+    "潤肺涼心，消痰降火",
+    "it moistens the lungs, cools the heart, clears phlegm and brings down heat"
+   ],
+   [
+    "Yinshan Zhengyao",
+    "1330 · China · Hu Sihui",
+    "Written by the Yuan court's dietary physician on caring for the body through food",
+    "Jujube",
+    "安中養脾，助經脉，生津液",
+    "it settles the middle, nourishes the stomach and restores the body's moisture"
+   ],
+   [
+    "Culpeper's Complete Herbal",
+    "1653 · England · Nicholas Culpeper",
+    "Written in English, not Latin, so anyone could read it, and still in print today",
+    "Thyme",
+    "It is a noble strengthener of the lungs",
+    ""
+   ],
+   [
+    "Yojokun",
+    "1713 · Japan · Kaibara Ekiken",
+    "A guide to healthy living by a scholar in his 80s, read in Japan for over 300 years",
+    "Radish",
+    "菜中の上品なり",
+    "the radish is among the finest of vegetables"
+   ]
+  ]
+ },
+ "zh-CN": {
+  "eyebrow": "古书里的奶奶智慧",
+  "title": "每一道食谱，都从这五部古医书记载的食材与功效出发",
+  "stats": [
+   [
+    "5",
+    "部古医书"
+   ],
+   [
+    "149",
+    "处原文核对"
+   ],
+   [
+    "62",
+    "种食材"
+   ]
+  ],
+  "ex": "例如",
+  "books": [
+   [
+    "东医宝鉴",
+    "1613 · 朝鲜 · 许浚",
+    "朝鲜医学集大成之作，联合国教科文组织“世界记忆”",
+    "生姜",
+    "去痰下氣 止嘔吐 除風寒濕氣",
+    "化痰顺气，止呕吐，驱除风寒湿气"
+   ],
+   [
+    "本草纲目",
+    "1578 · 明 · 李时珍",
+    "收录药物1,892种的本草学代表作，联合国教科文组织“世界记忆”",
+    "梨",
+    "潤肺涼心，消痰降火",
+    "滋润肺部、清心热，化痰降火"
+   ],
+   [
+    "饮膳正要",
+    "1330 · 元 · 忽思慧",
+    "元朝宫廷饮膳太医所写的食疗专书",
+    "红枣",
+    "安中養脾，助經脉，生津液",
+    "安和脾胃，滋生津液"
+   ],
+   [
+    "卡尔佩珀草药书",
+    "1653 · 英国 · 尼古拉斯·卡尔佩珀",
+    "不用拉丁文而用英文写成、人人能读的草药书，至今仍在重印",
+    "百里香",
+    "It is a noble strengthener of the lungs",
+    "是强健肺部的上好草药"
+   ],
+   [
+    "养生训",
+    "1713 · 日本 · 贝原益轩",
+    "八十多岁学者写成的养生经典，在日本流传三百多年",
+    "萝卜",
+    "菜中の上品なり",
+    "萝卜是蔬菜中的上品"
+   ]
+  ]
+ },
+ "zh-TW": {
+  "eyebrow": "古書裡的奶奶智慧",
+  "title": "每一道食譜，都從這五部古醫書記載的食材與功效出發",
+  "stats": [
+   [
+    "5",
+    "部古醫書"
+   ],
+   [
+    "149",
+    "處原文核對"
+   ],
+   [
+    "62",
+    "種食材"
+   ]
+  ],
+  "ex": "例如",
+  "books": [
+   [
+    "東醫寶鑑",
+    "1613 · 朝鮮 · 許浚",
+    "朝鮮醫學集大成之作，聯合國教科文組織「世界記憶」",
+    "生薑",
+    "去痰下氣 止嘔吐 除風寒濕氣",
+    "化痰順氣，止嘔吐，驅除風寒濕氣"
+   ],
+   [
+    "本草綱目",
+    "1578 · 明 · 李時珍",
+    "收錄藥物1,892種的本草學代表作，聯合國教科文組織「世界記憶」",
+    "梨",
+    "潤肺涼心，消痰降火",
+    "滋潤肺部、清心熱，化痰降火"
+   ],
+   [
+    "飲膳正要",
+    "1330 · 元 · 忽思慧",
+    "元朝宮廷飲膳太醫所寫的食療專書",
+    "紅棗",
+    "安中養脾，助經脉，生津液",
+    "安和脾胃，滋生津液"
+   ],
+   [
+    "卡爾佩珀草藥書",
+    "1653 · 英國 · 尼古拉斯·卡爾佩珀",
+    "不用拉丁文而用英文寫成、人人能讀的草藥書，至今仍在重印",
+    "百里香",
+    "It is a noble strengthener of the lungs",
+    "是強健肺部的上好草藥"
+   ],
+   [
+    "養生訓",
+    "1713 · 日本 · 貝原益軒",
+    "八十多歲學者寫成的養生經典，在日本流傳三百多年",
+    "蘿蔔",
+    "菜中の上品なり",
+    "蘿蔔是蔬菜中的上品"
+   ]
+  ]
+ },
+ "es": {
+  "eyebrow": "La sabiduría de la abuela, escrita en libros antiguos",
+  "title": "Cada receta parte de los ingredientes y efectos que recogen estos cinco clásicos de la medicina",
+  "stats": [
+   [
+    "5",
+    "textos clásicos"
+   ],
+   [
+    "149",
+    "pasajes originales cotejados"
+   ],
+   [
+    "62",
+    "ingredientes"
+   ]
+  ],
+  "ex": "Por ejemplo",
+  "books": [
+   [
+    "Dongui Bogam",
+    "1613 · Corea · Heo Jun",
+    "La gran compilación de la medicina coreana, en el registro Memoria del Mundo de la UNESCO",
+    "Jengibre",
+    "去痰下氣 止嘔吐 除風寒濕氣",
+    "despeja la flema, asienta el estómago, detiene el vómito y expulsa el frío y la humedad"
+   ],
+   [
+    "Bencao Gangmu",
+    "1578 · China · Li Shizhen",
+    "La gran obra de materia médica, con 1.892 entradas, en el registro Memoria del Mundo de la UNESCO",
+    "Pera",
+    "潤肺涼心，消痰降火",
+    "humedece los pulmones, refresca el corazón, despeja la flema y baja el calor"
+   ],
+   [
+    "Yinshan Zhengyao",
+    "1330 · China · Hu Sihui",
+    "Escrito por el médico de la dieta de la corte Yuan sobre cuidar el cuerpo con la comida",
+    "Azufaifa",
+    "安中養脾，助經脉，生津液",
+    "asienta el estómago, lo nutre y devuelve la humedad al cuerpo"
+   ],
+   [
+    "Herbario de Culpeper",
+    "1653 · Inglaterra · Nicholas Culpeper",
+    "Escrito en inglés y no en latín para que cualquiera pudiera leerlo; aún se reimprime",
+    "Tomillo",
+    "It is a noble strengthener of the lungs",
+    "es un excelente fortalecedor de los pulmones"
+   ],
+   [
+    "Yōjōkun",
+    "1713 · Japón · Kaibara Ekiken",
+    "Guía de vida sana escrita por un erudito de más de 80 años, leída en Japón desde hace 300 años",
+    "Rábano",
+    "菜中の上品なり",
+    "el rábano está entre las mejores verduras"
+   ]
+  ]
+ },
+ "fr": {
+  "eyebrow": "La sagesse de grand-mère, consignée dans les livres anciens",
+  "title": "Chaque recette part des ingrédients et des effets consignés dans ces cinq classiques de la médecine",
+  "stats": [
+   [
+    "5",
+    "textes classiques"
+   ],
+   [
+    "149",
+    "passages originaux vérifiés"
+   ],
+   [
+    "62",
+    "ingrédients"
+   ]
+  ],
+  "ex": "Par exemple",
+  "books": [
+   [
+    "Dongui Bogam",
+    "1613 · Corée · Heo Jun",
+    "La grande somme de la médecine coréenne, inscrite au registre Mémoire du monde de l'UNESCO",
+    "Gingembre",
+    "去痰下氣 止嘔吐 除風寒濕氣",
+    "il dissipe les glaires, apaise l'estomac, arrête les vomissements et chasse le froid et l'humidité"
+   ],
+   [
+    "Bencao Gangmu",
+    "1578 · Chine · Li Shizhen",
+    "L'ouvrage de référence de la pharmacopée chinoise, 1 892 entrées, inscrit au registre Mémoire du monde de l'UNESCO",
+    "Poire",
+    "潤肺涼心，消痰降火",
+    "elle humidifie les poumons, rafraîchit le cœur, dissipe les glaires et fait baisser la chaleur"
+   ],
+   [
+    "Yinshan Zhengyao",
+    "1330 · Chine · Hu Sihui",
+    "Écrit par le médecin diététicien de la cour Yuan, sur l'art de prendre soin du corps par l'alimentation",
+    "Jujube",
+    "安中養脾，助經脉，生津液",
+    "elle apaise l'estomac, le nourrit et rend au corps son humidité"
+   ],
+   [
+    "Herbier de Culpeper",
+    "1653 · Angleterre · Nicholas Culpeper",
+    "Écrit en anglais plutôt qu'en latin pour que chacun puisse le lire, toujours réédité",
+    "Thym",
+    "It is a noble strengthener of the lungs",
+    "c'est un excellent fortifiant des poumons"
+   ],
+   [
+    "Yōjōkun",
+    "1713 · Japon · Kaibara Ekiken",
+    "Guide de vie saine écrit par un lettré octogénaire, lu au Japon depuis 300 ans",
+    "Radis",
+    "菜中の上品なり",
+    "le radis compte parmi les meilleurs légumes"
+   ]
+  ]
+ },
+ "de": {
+  "eyebrow": "Omas Weisheit, aufgeschrieben in alten Büchern",
+  "title": "Jedes Rezept geht von den Zutaten und Wirkungen aus, die diese fünf Heilkunde-Klassiker beschreiben",
+  "stats": [
+   [
+    "5",
+    "klassische Werke"
+   ],
+   [
+    "149",
+    "Originalstellen geprüft"
+   ],
+   [
+    "62",
+    "Zutaten"
+   ]
+  ],
+  "ex": "Zum Beispiel",
+  "books": [
+   [
+    "Dongui Bogam",
+    "1613 · Korea · Heo Jun",
+    "Das große Sammelwerk der koreanischen Medizin, im UNESCO-Register „Gedächtnis der Menschheit“",
+    "Ingwer",
+    "去痰下氣 止嘔吐 除風寒濕氣",
+    "löst Schleim, beruhigt den Magen, stillt Erbrechen und vertreibt Kälte und Feuchtigkeit"
+   ],
+   [
+    "Bencao Gangmu",
+    "1578 · China · Li Shizhen",
+    "Das maßgebliche Arzneibuch mit 1.892 Einträgen, im UNESCO-Register „Gedächtnis der Menschheit“",
+    "Birne",
+    "潤肺涼心，消痰降火",
+    "befeuchtet die Lunge, kühlt das Herz, löst Schleim und senkt die Hitze"
+   ],
+   [
+    "Yinshan Zhengyao",
+    "1330 · China · Hu Sihui",
+    "Vom Diätarzt des Yuan-Hofes geschrieben: wie man den Körper mit Essen pflegt",
+    "Jujube",
+    "安中養脾，助經脉，生津液",
+    "beruhigt und nährt den Magen und gibt dem Körper Feuchtigkeit zurück"
+   ],
+   [
+    "Culpepers Kräuterbuch",
+    "1653 · England · Nicholas Culpeper",
+    "Auf Englisch statt Latein geschrieben, damit jeder es lesen konnte, bis heute neu aufgelegt",
+    "Thymian",
+    "It is a noble strengthener of the lungs",
+    "ein vortreffliches Stärkungsmittel für die Lunge"
+   ],
+   [
+    "Yōjōkun",
+    "1713 · Japan · Kaibara Ekiken",
+    "Ein Ratgeber für gesundes Leben von einem über 80-jährigen Gelehrten, seit 300 Jahren in Japan gelesen",
+    "Rettich",
+    "菜中の上品なり",
+    "der Rettich gehört zu den besten Gemüsen"
+   ]
+  ]
+ },
+ "ru": {
+  "eyebrow": "Бабушкина мудрость из старинных книг",
+  "title": "Каждый рецепт опирается на продукты и их свойства, описанные в этих пяти медицинских классиках",
+  "stats": [
+   [
+    "5",
+    "классических трудов"
+   ],
+   [
+    "149",
+    "мест оригинала сверено"
+   ],
+   [
+    "62",
+    "продукта"
+   ]
+  ],
+  "ex": "Например",
+  "books": [
+   [
+    "Тоный погам",
+    "1613 · Корея · Хо Джун",
+    "Свод корейской медицины, внесён в реестр ЮНЕСКО «Память мира»",
+    "Имбирь",
+    "去痰下氣 止嘔吐 除風寒濕氣",
+    "выводит мокроту, успокаивает желудок, останавливает рвоту и изгоняет холод и сырость"
+   ],
+   [
+    "Бэньцао ганму",
+    "1578 · Китай · Ли Шичжэнь",
+    "Главный труд китайской фармакологии, 1892 статьи, внесён в реестр ЮНЕСКО «Память мира»",
+    "Груша",
+    "潤肺涼心，消痰降火",
+    "увлажняет лёгкие, охлаждает сердце, выводит мокроту и снимает жар"
+   ],
+   [
+    "Иньшань чжэнъяо",
+    "1330 · Китай · Ху Сыхуэй",
+    "Написан придворным врачом-диетологом династии Юань о заботе о теле через еду",
+    "Унаби",
+    "安中養脾，助經脉，生津液",
+    "успокаивает и питает желудок, возвращает телу влагу"
+   ],
+   [
+    "Травник Калпепера",
+    "1653 · Англия · Николас Калпепер",
+    "Написан по-английски, а не на латыни, чтобы его мог прочесть каждый; переиздаётся до сих пор",
+    "Тимьян",
+    "It is a noble strengthener of the lungs",
+    "превосходное средство для укрепления лёгких"
+   ],
+   [
+    "Ёдзёкун",
+    "1713 · Япония · Кайбара Экикэн",
+    "Наставление о здоровой жизни, написанное учёным в 80 с лишним лет; его читают в Японии 300 лет",
+    "Редька",
+    "菜中の上品なり",
+    "редька — один из лучших овощей"
+   ]
+  ]
+ }
 }
 
 PROMO_LABELS = {"ko": "이런 이야기도 있어요", "ja": "こちらもどうぞ", "en": "You might also like",
