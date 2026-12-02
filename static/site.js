@@ -88,7 +88,7 @@
 
   function plainFrame(box, id, end, label) {   // API 를 못 받으면 예전처럼(끝 초만 지정)
     var frame = document.createElement('iframe');
-    frame.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0' + (end ? '&end=' + end : '');
+    frame.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0&cc_load_policy=0' + (end ? '&end=' + end : '');
     frame.title = label;
     frame.allow = 'autoplay; encrypted-media; picture-in-picture';
     frame.allowFullscreen = true;
@@ -113,11 +113,20 @@
         var again = box.querySelector('[data-replay]');
         if (again) again.addEventListener('click', function () { playVideo(box, id, end, tpl, label); });
       };
-      var vars = { autoplay: 1, rel: 0, playsinline: 1 };
+      // 2026-12-02 사용자 "영상 캡션이 두 개": 우리 영상은 자막이 영상 안에 이미 있음 → 유튜브 자동 자막은 끔
+      var vars = { autoplay: 1, rel: 0, playsinline: 1, cc_load_policy: 0 };
+      var noCaptions = function () {
+        try { player.unloadModule('captions'); } catch (err) {}
+        try { player.unloadModule('cc'); } catch (err) {}
+      };
       if (end) vars.end = end;
       player = new window.YT.Player(holder, {
         host: 'https://www.youtube-nocookie.com', videoId: id, playerVars: vars,
-        events: { onStateChange: function (ev) { if (ev.data === 0) finish(); } }
+        events: {
+          onReady: noCaptions,
+          onApiChange: noCaptions,
+          onStateChange: function (ev) { if (ev.data === 1) noCaptions(); if (ev.data === 0) finish(); }
+        }
       });
       if (end) {   // 앞으로 건너뛰어도 맛보기 끝에서 멈춤
         timer = setInterval(function () {
