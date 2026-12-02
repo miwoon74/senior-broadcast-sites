@@ -505,7 +505,29 @@ def _ja_split(seg):
     return parts + ([cur] if cur else [])
 
 
+_PAREN = re.compile(r"[（(][^（()）\n]{1,40}[)）]")
+
+
 def _phrase_html(text, lang):
+    """2026-12-02 사용자 "괄호 안 내용이 줄바꿈으로 갈라져 보인다": 짧은 괄호 묶음(16자 이하) '(그리스 계란레몬 수프)' 은
+    줄바꿈 없는 덩어리(.pg, white-space: nowrap)로 — 줄에 안 들어가면 통째로 다음 줄. 긴 괄호는 그대로 나뉨.
+    (inline-block 은 text-wrap: balance 와 같이 쓰면 휴대폰 크롬이 멈춰서 쓰지 않음)"""
+    if not text or not _PAREN.search(text):
+        return _phrase_html_plain(text, lang)
+    out, last = [], 0
+    for m in _PAREN.finditer(text):
+        if len(m.group(0)) > 16:
+            continue
+        if m.start() > last:
+            out.append(_phrase_html_plain(text[last:m.start()], lang))
+        out.append('<span class="pg">' + _phrase_html_plain(m.group(0), lang) + "</span>")
+        last = m.end()
+    if last < len(text):
+        out.append(_phrase_html_plain(text[last:], lang))
+    return "<wbr>".join(out)
+
+
+def _phrase_html_plain(text, lang):
     """일본어·중국어 → 구절마다 <wbr>, keep-all 상자로 감쌈. 다른 언어는 그대로(이스케이프만)."""
     segs = _segments(text, lang) if text else None
     if not segs:
@@ -546,8 +568,20 @@ def tidy_summary(s):
     return s.rstrip(" ,、，;；:：-—") + "…"
 
 
+def _no_widow(t, lang):
+    """2026-12-02 '만드는 / 법' 처럼 마지막 짧은 낱말(3자 이하) 하나만 다음 줄로 가지 않게 앞 낱말과 붙임(띄어쓰기 쓰는 언어만)."""
+    if not t or lang.startswith(("ja", "zh")):
+        return t
+    t = t.rstrip()
+    i = t.rfind(" ")
+    if i > 0 and len(t) - i - 1 <= 3 and not t[:i].endswith((")", "）")):
+        return t[:i] + "\u00a0" + t[i + 1:]
+    return t
+
+
 def title_html(text, lang, split=True):
     parts = _SUB_SPLIT.split(text or "", maxsplit=1) if split else [text or ""]
+    parts = [_no_widow(x, lang) for x in parts]
     main = _phrase_html(parts[0], lang)
     if len(parts) == 2 and parts[1].strip():
         return main + '<span class="t-sub">' + _phrase_html(parts[1], lang) + "</span>"

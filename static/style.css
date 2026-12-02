@@ -1094,3 +1094,18 @@ a.cal-day.is-current { background: var(--news); color: var(--on-sec); outline: 2
   .gw-cards .card-body { padding: .55rem .6rem .7rem; }
   .gw-cards .card-sum, .gw-cards .card-title .t-sub { display: none; }
 }
+
+/* 2026-12-02 괄호 묶음은 한 덩어리로(build.py _phrase_html .pg). 할머니 제목 한 단계 작게 */
+.pg { white-space: nowrap; }
+.gw-hero-title { font-size: clamp(1.4rem, 1rem + 1.2vw, 2rem); }
+.layout-gw .story-title { font-size: clamp(1.5rem, 1.1rem + 1.3vw, 2.15rem); }
+
+/* 2026-12-02 사용자 "할머니 사이트 글자가 너무 크고 짜임새가 없다": 할머니만 기본 글자 한 단계 작게(시니어·과거뉴스 그대로) */
+html:has(.layout-gw) { font-size: calc(clamp(16px, 0.35vw + 14.5px, 17px) * var(--scale, 1)); }
+.layout-gw .prose { font-size: 1rem; gap: .9em; }
+.layout-gw .prose h2 { font-size: 1.4rem; margin-top: 1em; padding-bottom: .35rem; border-bottom: 1px solid var(--rule); }
+.layout-gw .prose h3 { font-size: 1.12rem; margin-top: .5em; color: var(--news); }
+.layout-gw .story-lead { font-size: 1.05rem; }
+@media (min-width: 760px) {
+  .gw-hero-in { grid-template-columns: minmax(0, 16rem) minmax(0, 1fr); }
+}
