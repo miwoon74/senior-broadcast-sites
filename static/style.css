@@ -1163,3 +1163,32 @@ html:has(.layout-gw) { font-size: calc(clamp(16px, 0.35vw + 14.5px, 17px) * var(
   .gw-intro-band { padding-block: 1.1rem 1.1rem; }
   .gw-stats b { font-size: 1.3rem; }
 }
+
+/* 2026-12-02 사용자 "책 사진도 넣고 글자체도 바꾸고 더 이쁘게": 할머니 사이트만 따뜻한 명조 제목체 + 책 사진 카드 */
+.shell.layout-gw:lang(ko) { --f-display: "Gowun Batang", "Noto Serif KR", "AppleMyungjo", serif; --f-body: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", sans-serif; }
+.shell.layout-gw:lang(ja) { --f-display: "Shippori Mincho", "BIZ UDPMincho", "Hiragino Mincho ProN", serif; }
+.shell.layout-gw:lang(en), .shell.layout-gw:lang(es), .shell.layout-gw:lang(fr), .shell.layout-gw:lang(de) { --f-display: "Fraunces", "Source Serif 4", Georgia, serif; }
+.shell.layout-gw:lang(ru) { --f-display: "Lora", "Noto Serif", Georgia, serif; }
+.layout-gw .brand-name, .layout-gw .story-title, .layout-gw .card-title, .layout-gw .tabhead h2, .layout-gw .prose h2 { font-family: var(--f-display); }
+
+.gw-intro-band { background:
+  radial-gradient(120% 80% at 0% 0%, color-mix(in srgb, #e9c98a 22%, transparent), transparent 60%),
+  color-mix(in srgb, #c9a45c 10%, var(--card)); padding-block: 1.8rem 2rem; }
+.gw-intro-eyebrow { display: flex; align-items: center; gap: .6rem; }
+.gw-intro-eyebrow::before { content: ""; width: 1.6rem; height: 2px; background: currentColor; opacity: .7; }
+.gw-intro-title { font-weight: 700; font-size: clamp(1.3rem, 1rem + 1.2vw, 1.9rem); }
+.gw-classics { gap: 1rem; }
+.gw-classic { box-shadow: 0 1px 2px rgba(60, 40, 10, .06), 0 6px 18px rgba(60, 40, 10, .07); transition: transform .2s, box-shadow .2s; }
+.gw-classic:hover { transform: translateY(-2px); box-shadow: 0 2px 4px rgba(60, 40, 10, .08), 0 12px 28px rgba(60, 40, 10, .12); }
+.gc-photo { position: relative; margin: 0; aspect-ratio: 4 / 3; overflow: hidden; background: #2b241b; }
+.gc-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s; }
+.gw-classic:hover .gc-photo img { transform: scale(1.04); }
+.gc-photo figcaption { position: absolute; inset: auto 0 0 0; padding: 1.4rem .6rem .35rem; font-size: .8125rem; line-height: 1.3;
+  background: linear-gradient(transparent, rgba(0, 0, 0, .72)); text-align: right; }
+.gc-photo figcaption a { color: #f1ead9; text-decoration: none; }
+.gc-photo figcaption a:hover { text-decoration: underline; }
+.gc-head { padding: .65rem .85rem .6rem; }
+.gc-name { font-size: 1.15rem; letter-spacing: .01em; }
+.gc-orig { font-family: var(--f-display); font-size: 1.02rem; }
+.gc-photo { aspect-ratio: 3 / 2; }
+.gc-photo figcaption { padding: 1.2rem .55rem .3rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

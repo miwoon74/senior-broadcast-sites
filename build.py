@@ -980,6 +980,21 @@ GW_INTRO = {
  }
 }
 
+# 2026-12-02 사용자 "책사진도 넣고": 옛 책 사진(위키미디어 공용, 상업 사용 가능 라이선스만). static/gw-books/<key>.jpg (720x540, 4:3)
+GW_BOOK_PHOTOS = [
+    {"key": "dongui", "credit": "문화재청 · 공공누리 1유형", "credit_en": "CHA (Korea) · KOGL 1",
+     "url": "https://commons.wikimedia.org/wiki/File:%EB%8F%99%EC%9D%98%EB%B3%B4%EA%B0%90(319-1).jpg"},
+    {"key": "bencao", "credit": "Wellcome · CC BY 4.0", "credit_en": "Wellcome · CC BY 4.0",
+     "url": "https://commons.wikimedia.org/wiki/File:Bencao_Gangmu_--_Ming_materia_medica,_Trifoliate_orange,_etc._Wellcome_L0039330.jpg"},
+    {"key": "yinshan", "credit": "퍼블릭 도메인", "credit_en": "Public domain",
+     "url": "https://commons.wikimedia.org/wiki/File:%E9%A5%AE%E8%86%B3%E6%AD%A3%E8%A6%81.png"},
+    {"key": "culpeper", "credit": "Wellcome · CC BY 4.0", "credit_en": "Wellcome · CC BY 4.0",
+     "url": "https://commons.wikimedia.org/wiki/File:N._Culpeper,_The_English_physitian..._Wellcome_L0027967.jpg"},
+    {"key": "yojokun", "credit": "Hanabishi · CC BY-SA 3.0", "credit_en": "Hanabishi · CC BY-SA 3.0",
+     "url": "https://commons.wikimedia.org/wiki/File:Youjyoukun.jpg"},
+]
+GW_PHOTO_LABEL = {"ko": "사진", "ja": "写真", "en": "Photo", "zh-CN": "图片", "zh-TW": "圖片", "es": "Foto", "fr": "Photo", "de": "Foto", "ru": "Фото"}
+
 PROMO_LABELS = {"ko": "이런 이야기도 있어요", "ja": "こちらもどうぞ", "en": "You might also like",
                 "zh-CN": "推荐阅读", "zh-TW": "推薦閱讀", "es": "También te puede interesar",
                 "fr": "À découvrir aussi", "de": "Auch interessant", "ru": "Вам может быть интересно"}
@@ -1363,6 +1378,7 @@ class Builder:
                       promo_pool=[x for x in arts if x["thumb"] and not x["sample"] and not x["review"]][:24],
                       PROMO=PROMO_LABELS.get(site["lang"]) or PROMO_LABELS.get(site["lang"][:2], PROMO_LABELS["en"]),
                       GWI=GW_INTRO.get(site["lang"]) or GW_INTRO.get(site["lang"][:2], GW_INTRO["en"]),
+                      GWP=GW_BOOK_PHOTOS, GWPL=GW_PHOTO_LABEL.get(site["lang"], "Photo"),
                       VL=VIDEO_LABELS.get(site["lang"]) or VIDEO_LABELS.get(site["lang"][:2], VIDEO_LABELS["en"]),
                       network=[dict(n, tracked_url=(n["abs"].rstrip("/") + "/" + "?utm_source=" + site["property"] + "&utm_medium=internal_referral&utm_campaign=cross_brand_202611&utm_content=site_banner") if n["abs"] else None) for n in self.network.get(site["lang"], []) if n["property"] != site["property"]],
                       by_section=by_section, today_by_section=today_by_section,
@@ -1583,7 +1599,10 @@ class Builder:
                 shutil.rmtree(OUT)
             (OUT / "assets").mkdir(parents=True)
             for f in STATIC.iterdir():
-                shutil.copy(f, OUT / "assets" / f.name)
+                if f.is_dir():                                    # 2026-12-02 gw-books 같은 하위 폴더(옛 책 사진)도
+                    shutil.copytree(f, OUT / "assets" / f.name)
+                else:
+                    shutil.copy(f, OUT / "assets" / f.name)
             (OUT / ".nojekyll").write_text("")
 
         sites = []

@@ -18,7 +18,12 @@
     </div>
     <ol class="gw-classics">
       {% for b in GWI.books %}
+      {% set ph = GWP[loop.index0] %}
       <li class="gw-classic bk-{{ loop.index }}">
+        <figure class="gc-photo" aria-label="{{ GWPL }}">
+          <img src="{{ asset('gw-books/' ~ ph.key ~ '.jpg') }}" alt="{{ b[0] }}" width="720" height="540" loading="lazy">
+          <figcaption><a href="{{ ph.url }}" target="_blank" rel="noopener">{{ ph.credit if site.lang == 'ko' else ph.credit_en }}</a></figcaption>
+        </figure>
         <div class="gc-head"><span class="gc-name">{{ b[0] }}</span><span class="gc-meta">{{ b[1] }}</span></div>
         <p class="gc-why">{{ b[2] | pt }}</p>
         <figure class="gc-ex">
