@@ -49,7 +49,7 @@
 <aside class="ad ad-{{ kind }} ad-promo">
   <span class="ad-label">{{ PROMO }}</span>
   <a class="promo-link" href="{{ url(p.path) }}">
-    <img src="{{ src(p) }}" alt="" loading="lazy" width="640" height="360">
+    {% if site.property == 'gw' and p.youtube %}<span class="sthumb" style="--sb:url('https://i.ytimg.com/vi/{{ p.youtube }}/oar2.jpg')"><img src="https://i.ytimg.com/vi/{{ p.youtube }}/oar2.jpg" alt="" loading="lazy" width="270" height="480" onerror="this.onerror=null;this.src='{{ src(p) }}'"></span>{% else %}<img src="{{ src(p) }}" alt="" loading="lazy" width="640" height="360">{% endif %}
     <span class="promo-title">{{ p.title | tt }}</span>
   </a>
 </aside>
@@ -114,7 +114,7 @@
     <div class="ve-grid">
     {% for v in site_videos if v.id != a.youtube %}{% if loop.index <= 3 %}
       <a class="ve-item" href="https://www.youtube.com/shorts/{{ v.id }}" target="_blank" rel="noopener">
-        <img src="https://i.ytimg.com/vi/{{ v.id }}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
+        <span class="sthumb" style="--sb:url('https://i.ytimg.com/vi/{{ v.id }}/oar2.jpg')"><img src="https://i.ytimg.com/vi/{{ v.id }}/oar2.jpg" alt="" loading="lazy" width="270" height="480" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/{{ v.id }}/hqdefault.jpg'"></span>
         <span>{{ v.title }}</span>
       </a>
     {% endif %}{% endfor %}
@@ -255,7 +255,7 @@
 <li class="card">
   <a class="card-link" href="{{ url(a.path) }}">
     {% if site.property == 'gw' and a.youtube %}{# 2026-12-02 할머니: 세로 쇼츠 그림(oar2)을 카드 칸에 맞게 잘라 보여 줌 #}
-    <span class="gw-thumb"><img src="https://i.ytimg.com/vi/{{ a.youtube }}/oar2.jpg" alt="" loading="lazy" width="270" height="480" onerror="this.onerror=null;this.src='{{ src(a) }}'"></span>
+    <span class="gw-thumb sthumb" style="--sb:url('https://i.ytimg.com/vi/{{ a.youtube }}/oar2.jpg')"><img src="https://i.ytimg.com/vi/{{ a.youtube }}/oar2.jpg" alt="" loading="lazy" width="270" height="480" onerror="this.onerror=null;this.src='{{ src(a) }}'"></span>
     {% elif site.layout == 'kr' or site.layout == 'tm' %}{{ yearmark(a) }}{% else %}{{ slate(a) }}{% endif %}
     <span class="card-body">
       {% if site.property == 'gw' %}<time class="gw-card-date" datetime="{{ a.date.isoformat() }}">{{ a.date_short }}</time>{% else %}{{ slot_pill(a) }}{% endif %}

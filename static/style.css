@@ -1192,3 +1192,14 @@ html:has(.layout-gw) { font-size: calc(clamp(16px, 0.35vw + 14.5px, 17px) * var(
 .gc-orig { font-family: var(--f-display); font-size: 1.02rem; }
 .gc-photo { aspect-ratio: 3 / 2; }
 .gc-photo figcaption { padding: 1.2rem .55rem .3rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* 2026-12-02 사용자 "영상이 잘린 게 있다": 세로 쇼츠 그림은 자르지 않고 가운데, 양옆은 같은 그림 흐리게 (카드·빈 광고 자리·끝 화면 공통) */
+.sthumb { position: relative; display: block; overflow: hidden; background: #2a2823; aspect-ratio: 16 / 9; }
+.sthumb::before { content: ""; position: absolute; inset: -12%; background: var(--sb) center / cover no-repeat; filter: blur(16px) brightness(.6); transform: scale(1.05); }
+.sthumb img, .card .gw-thumb.sthumb img, .ad-promo .sthumb img, .ve-item .sthumb img { position: relative; z-index: 1; display: block; width: auto; height: 100%; max-width: 100%; margin-inline: auto; aspect-ratio: auto; object-fit: contain; border-radius: 0; background: none; }
+.card .gw-thumb.sthumb { aspect-ratio: 4 / 3; }
+.card-link:hover .gw-thumb.sthumb img { transform: none; }
+.ad-side.ad-promo .sthumb { aspect-ratio: 4 / 3; }
+.ad-promo .sthumb, .ve-item .sthumb { border-radius: var(--radius, 3px); }
+/* 2026-12-02 책 카드 머리 높이 맞춤 (책 이름이 두 줄인 언어에서 카드 줄이 어긋나던 것) */
+@media (min-width: 1100px) { .gw-classic .gc-head { min-height: 4.9rem; justify-content: flex-end; } }
