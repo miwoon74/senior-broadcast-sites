@@ -254,9 +254,11 @@
 {% macro card(a, summary=True) -%}
 <li class="card">
   <a class="card-link" href="{{ url(a.path) }}">
-    {% if site.layout == 'kr' or site.layout == 'tm' %}{{ yearmark(a) }}{% else %}{{ slate(a) }}{% endif %}
+    {% if site.property == 'gw' and a.youtube %}{# 2026-12-02 할머니: 세로 쇼츠 그림(oar2)을 카드 칸에 맞게 잘라 보여 줌 #}
+    <span class="gw-thumb"><img src="https://i.ytimg.com/vi/{{ a.youtube }}/oar2.jpg" alt="" loading="lazy" width="270" height="480" onerror="this.onerror=null;this.src='{{ src(a) }}'"></span>
+    {% elif site.layout == 'kr' or site.layout == 'tm' %}{{ yearmark(a) }}{% else %}{{ slate(a) }}{% endif %}
     <span class="card-body">
-      {{ slot_pill(a) }}
+      {% if site.property == 'gw' %}<time class="gw-card-date" datetime="{{ a.date.isoformat() }}">{{ a.date_short }}</time>{% else %}{{ slot_pill(a) }}{% endif %}
       <span class="card-title">{{ a.title | tt }}</span>
       {% if summary and a.summary %}<span class="card-sum">{{ a.summary | pt }}</span>{% endif %}
     </span>

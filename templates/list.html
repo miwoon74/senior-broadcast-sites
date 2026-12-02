@@ -11,6 +11,12 @@
     <div class="col-main">
       {# 2026-11-28 사용자 "날짜별로 검색, 일렬로 배치하면 보기 힘드니까": 위에 달력, 날짜마다 카드 바둑판 #}
       {{ m.calendar(cal, cal_show, mode='fold') }}
+      {% if site.property == 'gw' %}{# 2026-12-02 할머니는 하루 1편 → 날짜 묶음 대신 카드 한 바둑판(카드에 날짜) #}
+      <ol class="cards gw-cards">
+        {% for g in groups %}{% for a in g['items'] %}{{ m.card(a) }}{% endfor %}{% endfor %}
+      </ol>
+      {{ m.ad('slot_top') }}
+      {% else %}
       {% for g in groups %}
       <section class="day" aria-label="{{ g.label }}">
         {% set iso = g.date.isoformat() %}
@@ -21,6 +27,7 @@
       </section>
       {% if loop.index == 2 %}{{ m.ad('slot_top') }}{% endif %}
       {% endfor %}
+      {% endif %}
 
       {% if pager.total > 1 %}
       <nav class="pager" aria-label="{{ L.page }}">

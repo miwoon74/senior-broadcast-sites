@@ -1,50 +1,54 @@
 {% extends "base.html" %}
 {% import "macros.html" as m with context %}
-{# 할머니 건강레시피: 오늘의 레시피 한 장(영상 + 제목 + 요약) → 지난 레시피 목록. 옆에 추천 재료·광고 #}
+{# 할머니 건강레시피 첫 화면
+   2026-12-02 사용자 "촌스럽고 완성도가 떨어져, 영상이 중심이 되어야": 과거뉴스 첫 화면처럼 정리
+   ① 오늘의 레시피 = 어두운 띠(오늘 영상 그림을 흐리게 깐 배경) + 세로 영상 크게 + 제목·요약·버튼
+   ② 지난 레시피 = 카드 바둑판(세로 썸네일) ③ 오른쪽 칸 = 날짜로 찾기 달력 → 사이트 소개 → 추천·광고 #}
 {% block main %}
 {% set sec = sections[0] %}
 {% set items = by_section.get(sec.id, []) %}
 {% set today = items[0] if items else none %}
-<div class="wrap">
-  <div class="gw-intro">
-    <h1 class="gw-home-heading">{{ site.name }}</h1>
-    <p class="gw-eyebrow">{{ L.today }} · <time>{{ latest_day }}</time></p>
-    <p class="gw-tagline">{{ site.tagline }}</p>
+{% if today %}
+<section class="gw-hero"{% if today.youtube %} style="--short-bg:url('https://i.ytimg.com/vi/{{ today.youtube }}/oar2.jpg'),url('https://i.ytimg.com/vi/{{ today.youtube }}/hqdefault.jpg')"{% endif %} aria-labelledby="h-today">
+  <div class="wrap gw-hero-in">
+    {% if today.youtube %}<div class="gw-hero-video">{{ m.video(today) }}</div>{% endif %}
+    <div class="gw-hero-text">
+      <p class="gw-kicker">{{ L.today }} · <time datetime="{{ today.date.isoformat() }}">{{ latest_day }}</time></p>
+      {% if today.tags %}<p class="gw-hero-tags">{% for t in today.tags[:3] %}<span>{{ t }}</span>{% endfor %}</p>{% endif %}
+      <h1 class="gw-hero-title" id="h-today"><a href="{{ url(today.path) }}">{{ today.title | tt }}</a></h1>
+      {% if today.summary %}<p class="gw-hero-sum">{{ today.summary | pt }}</p>{% endif %}
+      <a class="gw-btn" href="{{ url(today.path) }}">{{ L.read }} ›</a>
+    </div>
   </div>
+</section>
+{% endif %}
+<div class="wrap">
   <div class="with-aside">
     <div class="col-main">
-      {% if today %}
-      <article class="gw-today">
-        {{ m.video(today) }}
-        <div class="gw-today-text">
-          {% if today.tags %}<p class="gw-tags">{% for t in today.tags[:3] %}<span>{{ t }}</span>{% endfor %}</p>{% endif %}
-          <h2 class="gw-today-title"><a href="{{ url(today.path) }}">{{ today.title | tt }}</a></h2>
-          {% if today.summary %}<p class="gw-today-sum">{{ today.summary | pt }}</p>{% endif %}
-          <a class="gw-btn" href="{{ url(today.path) }}">{{ L.read }} ›</a>
-        </div>
-      </article>
-      {% endif %}
-
-      {{ m.ad('slot_top') }}
-
       {% if items[1:] %}
-      <section class="box box-plain" aria-labelledby="h-latest">
-        <h2 class="box-head" id="h-latest"><span>{{ L.latest }}</span></h2>
-        <ol class="rows rows-compact">
-          {% for a in items[1:13] %}{{ m.row(a, summary=True, with_section=False) }}{% endfor %}
+      <section aria-labelledby="h-latest">
+        <div class="tabhead">
+          <h2 id="h-latest">{{ L.latest }}</h2>
+          <a class="more" href="{{ url(site.base ~ '/' ~ sec.id ~ '/index.html') }}">{{ L.all }} ›</a>
+        </div>
+        {{ m.calendar(cal, cal_show, mode='fold') }}
+        <ol class="cards gw-cards">
+          {% for a in items[1:13] %}{{ m.card(a) }}{% endfor %}
         </ol>
-        <a class="more box-more" href="{{ url(site.base ~ '/' ~ sec.id ~ '/index.html') }}">{{ L.all }} ›</a>
+        <a class="more gw-all" href="{{ url(site.base ~ '/' ~ sec.id ~ '/index.html') }}">{{ L.all }} ›</a>
       </section>
       {% endif %}
+      {{ m.ad('slot_top') }}
     </div>
     <aside class="col-aside">
-      {{ m.affiliate() }}
-      {{ m.ad('slot_side', 'side') }}
-      <section class="box box-plain" aria-labelledby="h-about">
-        <h2 class="box-head" id="h-about"><span>{{ L.about }}</span></h2>
+      {{ m.calendar(cal, cal_show) }}
+      <section class="side-card" aria-labelledby="h-about">
+        <h2 class="side-title" id="h-about">{{ site.name }}</h2>
         <p class="box-text">{{ site.description }}</p>
         <a class="more" href="{{ url(site.base ~ '/about.html') }}">{{ L.about }} ›</a>
       </section>
+      {{ m.affiliate() }}
+      {{ m.ad('slot_side', 'side') }}
     </aside>
   </div>
 </div>
