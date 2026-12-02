@@ -99,7 +99,7 @@
 {% macro video(a) -%}
 {% if a.youtube %}
 {% set shorts = site.property == 'gw' %}
-<a class="video{% if shorts %} video-short{% endif %}" href="https://www.youtube.com/watch?v={{ a.youtube }}" data-yt="{{ a.youtube }}"{% if not shorts %} data-end="{{ preview_seconds }}"{% endif %} target="_blank" rel="noopener">
+<a class="video{% if shorts %} video-short{% endif %}" href="https://www.youtube.com/watch?v={{ a.youtube }}" data-yt="{{ a.youtube }}"{% if shorts %} style="--short-bg:url('https://i.ytimg.com/vi/{{ a.youtube }}/oar2.jpg'),url('https://i.ytimg.com/vi/{{ a.youtube }}/hqdefault.jpg')"{% endif %}{% if not shorts %} data-end="{{ preview_seconds }}"{% endif %} target="_blank" rel="noopener">
   {% if shorts %}{# 쇼츠는 세로 썸네일(oar2), 없으면 보통 썸네일 #}
   <img src="https://i.ytimg.com/vi/{{ a.youtube }}/oar2.jpg" alt="" loading="lazy" width="270" height="480" onerror="this.onerror=null;this.src='{{ src(a) }}'">
   {% else %}
