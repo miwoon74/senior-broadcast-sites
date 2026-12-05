@@ -475,5 +475,13 @@ Claude 제안: 도메인만은 기사 쌓기 시작 시점으로 앞당기기 (�
 ## 성적 데이터 → 썸네일 반영 점검 (2026-12-05 사용자 "데이터 보고 썸네일 수정되고 있냐" → "진행해")
 - 확인: perf_collect 하루 4번 정상(마지막 12/05 08:20), 클릭률 잡힌 영상 시니어 미 69·일 62, 과거뉴스 각 약 35, 할머니 각 약 40. thumbnail.py 는 12/02부터 '나쁨' 글꼴·배치·바탕·색을 빼고 고름(기록 pick "data (-N bad)"). 시니어는 갈래별 노출이 기준(300·3편) 미달이라 아직 빠진 것 0.
 - 빈틈: 과거뉴스는 썸네일을 미리 만들어 두는데, 만든 뒤 '나쁨'이 된 모양은 그대로 올라감. 고침(노예2 `YouTubePublisher\publisher\thumbnail.py`, 백업 `thumbnail_backup_20261205_restale.py`): `_style_now_bad` — 아직 안 올라간 회차의 저장된 모양이 지금 '나쁨'이면 prepare 때 새로 고름(로그 `THUMB_RESTYLE_BAD`). 바로 7개 다시 만듦(한 12/06·07·08·10, 일 12/06·09, 미 12/07, 남은 나쁨 0). 백업 `ControlTower\backups\20261205_thumb_restyle\`.
-- 같이 발견: 미국 12/07(아폴로 17 블루마블)에 케네디 1961 사진, 12/11(아폴로 17 착륙)에 암스트롱 사진 → 두 개는 사진 빼고 다시 만듦(source.json thumb_assets.photo_removed 에 기록). 원인: 노예1 `tm_documentary\thumb_assets.py` 가 person_main(주인공 인물) 사진은 연도 제한 없이 고름 → 고침 계획 사용자 확인 대기.
-- 시청 이탈(기록만): 과거뉴스 한·미는 1번 기사에서 분당 33~36% 이탈(다른 기사의 2~3배), 첫 30초 유지 미 44%·한 60% → 원고·순서 반영 계획 사용자 확인 대기.
+- 같이 발견: 미국 12/07(아폴로 17 블루마블)에 케네디 1961 사진, 12/11(아폴로 17 착륙)에 암스트롱 사진 → 두 개는 사진 빼고 다시 만듦(source.json thumb_assets.photo_removed 에 기록). 원인: 노예1 `tm_documentary\thumb_assets.py` 가 person_main(주인공 인물) 사진은 연도 제한 없이 고름.
+- 시청 이탈: 과거뉴스 한·미는 1번 기사에서 분당 33~36% 이탈(다른 기사의 2~3배), 첫 30초 유지 미 44%·한 60%. 단 1번 기사 구간에는 영상 앞 16~17초(후크 3.4초+타이틀롤+진행자 인사·날짜 소개)가 들어 있음.
+
+## 과거뉴스 자동 개선 로직 (2026-12-05 사용자 "진행해, 자동으로 할 수 있게 엔진에 로직 정리해서 올려")
+- ① 썸네일 인물 사진(노예1 `thumb_assets.py`, 백업 `thumb_assets_backup_20261205_personyear.py`): person_main 은 사건 해 ±1년 안이거나, 그 사람 이름(영어·현지어·한중일 성·영어 성)이 후크·한 줄 설명·기사 제목에 있을 때만. 11~12월 1번 기사 비교: 4개 바뀜(케네디·암스트롱·우주선 안 사진 → 맞는 사진), 전두환·아키야마는 그대로, 일본 12/08 레논(제목이 가타카나라 이름 대조 안 됨) → 사진 없음.
+- ② 인사 2번 앞으로(노예1 `episode_daily.py`, 백업 `episode_daily_backup_20261205_shortintro.py`, 스위치 `tm_short_intro`): 진행자 인사(입 맞춘 영상)는 2번 기사 앞으로, 날짜·연도 소개 음성은 뺌 → 1번 기사가 약 16초 → 약 10초에 시작. source.json 에 `short_intro`, 기사마다 `cat`(분야).
+- ③ 분야 성적으로 1번 기사 고르기(노예1 `tools\tm_v2_produce.py` `_strong_first`, 백업 `tm_v2_produce_backup_20261205_strongfirst.py`, 스위치 `tm_strong_first`): 노예2 성적 엔진이 채널별 분야(v2_cat: 정치·경제·사회·생활)마다 '같은 자리 평균 대비 이탈'(rel)을 계산해 보냄 → 분야 기사 구간 12개 이상 쌓인 분야만 믿고, 시청자가 덜 나간 분야 기사가 지금 1번 분야보다 15% 이상 나으면 그 기사를 1번에. 6편 확정 뒤엔 그대로 유지(_lineup.json strong_first). 지금 한국만 데이터 충분(정치 0.94·사회 1.14·생활 1.10), 일·미는 쌓이는 중. 지난 회차 분야는 노예2 outbox source.json 116개에 채워 넣음(백업 `ControlTower\backups\20261205_tm_cats\`).
+- ④ 원고 첫 문장(노예1·노예2 `config\CLAUDE_TM_WRITER.md`, 백업 `_backup_20261205_lead.md`): 사건 한 문장에 가장 놀라운 결과·숫자. 엔진 대체 작성기(ai_editor)는 규칙을 바꾸면 지난 원고 전체 재점검(Gemini 비용)이 돌아 손대지 않음.
+- ⑤ 자동 판정·되돌리기(노예2 `ControlTower\tools\perf_collect.py`, 백업 `perf_collect_backup_20261205_catrank.py`): `cat_rank` 계산·`switches.json tm_cat_rank` 로 보냄, `tm_short_intro` = 30초 유지율(바꾼 뒤 vs 후크 맨 앞 영상) 0.9배 미만이면 끔, `tm_strong_first` = 1번 기사 분당 이탈이 그대로 둔 회차보다 나쁘면 끔(양쪽 5편 이상). 노예1 `tools\pull_perf_switches.py`(한 시간마다, 백업 `_backup_20261205.py`)가 세 스위치·분야 순위를 `config\perf_switches.json` 으로 받음.
+- 적용 시점: 미리 만들어 둔 12/12분까지는 예전 방식, 다음 제작(12/13분)부터. 첫 회차 확인 12/06 06:40 예약. jeff 의 옛 과거뉴스 코드는 제작에서 빠져 있어 안 고침.
