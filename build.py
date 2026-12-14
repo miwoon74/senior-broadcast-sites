@@ -401,11 +401,14 @@ def load_page(site, name):
 # 2026-11-01 시청자 유도 설계 P0: 기사 아래 "이 회차의 다른 이야기"와 "함께 보면 좋은 다른 방송"
 FLOW_LABELS = {
     "ko": {"edition": "이 회차의 다른 이야기", "pos": "{total}개 중 {n}번째 이야기", "next": "다음 이야기",
-           "cross": "함께 보면 좋은 다른 방송", "match": "같은 주제", "latest": "최신"},
+           "cross": "함께 보면 좋은 다른 방송", "match": "같은 주제", "latest": "최신",
+           "follow": "새 소식을 매일 받아 보세요"},
     "ja": {"edition": "この回のほかのニュース", "pos": "{total}本中{n}本目", "next": "次のニュース",
-           "cross": "あわせて見たい姉妹サイト", "match": "関連", "latest": "最新"},
+           "cross": "あわせて見たい姉妹サイト", "match": "関連", "latest": "最新",
+           "follow": "毎日の新しい話題をフォローで受け取れます"},
     "en": {"edition": "More from this edition", "pos": "Story {n} of {total}", "next": "Next story",
-           "cross": "From our sister sites", "match": "Related", "latest": "Latest"},
+           "cross": "From our sister sites", "match": "Related", "latest": "Latest",
+           "follow": "Follow us for new stories every day"},
     "zh-CN": {"edition": "本期其他内容", "pos": "第{n}篇，共{total}篇", "next": "下一篇",
               "cross": "我们的其他网站", "match": "相关", "latest": "最新"},
     "zh-TW": {"edition": "本期其他內容", "pos": "第{n}篇，共{total}篇", "next": "下一篇",

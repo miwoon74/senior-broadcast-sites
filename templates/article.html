@@ -158,6 +158,10 @@
 
       {{ m.share(a) }}
 
+      {% if site.facebook_page and FL.follow %}
+      <p class="follow-line">{{ FL.follow }}: <a href="{{ site.facebook_page }}" target="_blank" rel="noopener">Facebook</a>{% if site.instagram %} · <a href="{{ site.instagram }}" target="_blank" rel="noopener">Instagram</a>{% endif %}</p>
+      {% endif %}
+
       {% if cross %}
       <section class="cross-box" aria-labelledby="h-cross">
         <h2 id="h-cross">{{ FL.cross }}</h2>

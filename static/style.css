@@ -1203,3 +1203,7 @@ html:has(.layout-gw) { font-size: calc(clamp(16px, 0.35vw + 14.5px, 17px) * var(
 .ad-promo .sthumb, .ve-item .sthumb { border-radius: var(--radius, 3px); }
 /* 2026-12-02 책 카드 머리 높이 맞춤 (책 이름이 두 줄인 언어에서 카드 줄이 어긋나던 것) */
 @media (min-width: 1100px) { .gw-classic .gc-head { min-height: 4.9rem; justify-content: flex-end; } }
+
+/* 2026-12-14 기사 아래 팔로우 안내 한 줄 */
+.follow-line { margin: 1rem 0 0; font-size: .95rem; color: var(--muted, #555); }
+.follow-line a { font-weight: 600; }
