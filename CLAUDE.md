@@ -501,3 +501,11 @@ Claude 제안: 도메인만은 기사 쌓기 시작 시점으로 앞당기기 (�
 
 ## 기사 아래 팔로우 안내 (2026-12-14 사용자 "다 해도 문제 없으면 진행, 방문객 빠져나가는 일만 없게")
 - 페이스북 팔로워 0이라 릴스 재생 0 → 팔로워 길 열기. 기사 공유 버튼 바로 아래 작은 글 한 줄 "새 소식을 매일 받아 보세요: Facebook · Instagram"(한·일·영, build.py FLOW_LABELS `follow`, article.html `.follow-line`). 페이스북 주소가 있는 8개 사이트만 보임. 새 창으로 열려 사이트를 떠나지 않음, 기존 화면·광고 자리는 그대로.
+
+## 평가단 진단 뒤 고친 것 (2026-12-15 사용자 "dj는 나머지를 다 해놓고 다시 확인, 나머지 다 고쳐줘")
+- 평가단(성장·시니어 PD·쇼츠·데이터 4명) 결론: 구독은 쇼츠에서 옴, 긴 영상은 앞부분(앵커 인사 분당 49~55% 이탈)에서 많이 나감, 미국 시니어는 노출이 적고 정치 기사가 클릭·시청 최악, 할머니 일본은 12월(옛 책 글자 장면 14–24초, 2~2.5분) 뒤 30초 유지가 69~75% → 15~45%, DJ는 영상 47%를 차지하지만 남는 사람 약 10% → **DJ 는 나머지를 고친 뒤 다시 판단(사용자)**.
+- 시니어 콜드 오픈(일·미 엔진 `NewsStudioAssembly.py`, 백업 `_backup_20261215_coldopen.py`): 앵커 인사(OPENING) 빼고 **1번 기사 → 타이틀롤 → 2번 기사…**. 스위치 `ControlTower\state\perf\switches.json snb_cold_open`(없으면 켬). 유튜브 챕터(`publisher\package.py segment_chapters`, 백업 `package_backup_20261215_coldopen.py`): 1번 기사가 10초 안에 시작하면 첫 챕터 = 그 기사 제목. 쇼츠·성적 구간표는 실제 클립 순서를 읽어 그대로 맞음.
+- 미국 시니어 기사 순서(`LOCAL_BRIEF\local_main.py` 미국 규칙, 백업 `.before_uspolitics_20261215.bak`): 1번·6번 기사는 정치(의회·백악관·선거·정당) 금지 → 돈·건강·안전·생활 순위 기사, 정부 결정은 "내 연금·청구서가 얼마 바뀌나"로만. 미국 쇼츠(`publisher\yt_shorts.py`, 백업 `_backup_20261215_nopolitics.py`): 제목이 정치 낱말이면 그 기사 쇼츠는 안 만듦(`SKIP_POLITICS`, 최근 240편 중 4편 해당).
+- 할머니 쇼츠(노예2 `GrandmaWisdom`, 12/19분부터 `SHORT_FROM`): 첫 장면 = 완성 요리 클로즈업·첫 문장 결론·인사 없음, **옛 책 장면은 만드는 법 뒤(첫 30초 밖) 8초**, 전체 60~75초(상한 ko 420·ja 480·en 200자, 옛 책 문장 ko 100·ja 115·en 50), '어차피 사 먹을 텐데' 코너는 레시피 영상에 안 넣음(`video_maker.ALT_IN_RECIPE=False`, 사이트 표는 그대로). QC 도 같은 규칙. 백업 `backups\gw_engine_20261215_shorts.py`·`video_maker_20261215_noalt.py`·`WRITING_GUIDE_20261215_shorts.md`. 코너를 따로 주 1~2편 쇼츠로 만드는 것은 남은 일.
+- 성적 자동 판정 엄격하게(`ControlTower\tools\perf_collect.py judge`, 백업 `perf_collect_backup_20261215_strict.py`): 양쪽 각 10편 이상 + 바꾼 쪽 14일 이상, 조회 50 미만 영상 제외, 중앙값 비교, 다른 시험 장치 켜짐/꺼짐을 같게 맞춰 하나씩 비교. 새 판정 '시니어 콜드 오픈'(일·미 30초 유지율).
+- 노래 모음(snb_music_jp)이 Vol.3~11 하나도 안 만들어진 원인: `disk_guard.py` 가 업로드 약 3일 뒤 DJ 스냅숏(NORM 조각)을 지워 4일 묶음+3일 유예 전에 재료가 사라짐 → 일본 NORM_01~05 는 12일 보관(`MUSIC_NORM_KEEP_D`, 백업 `disk_guard_backup_20261215_musicnorm.py`). 지난 Vol.3~11 은 다시 만들 수 없음. Vol.2(mZobRrt82Uo)는 유튜브 처리 멈춤(길이 0) — 지우고 다시 올릴지 사용자 결정 대기.
