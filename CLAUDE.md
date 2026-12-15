@@ -509,3 +509,14 @@ Claude 제안: 도메인만은 기사 쌓기 시작 시점으로 앞당기기 (�
 - 할머니 쇼츠(노예2 `GrandmaWisdom`, 12/19분부터 `SHORT_FROM`): 첫 장면 = 완성 요리 클로즈업·첫 문장 결론·인사 없음, **옛 책 장면은 만드는 법 뒤(첫 30초 밖) 8초**, 전체 60~75초(상한 ko 420·ja 480·en 200자, 옛 책 문장 ko 100·ja 115·en 50), '어차피 사 먹을 텐데' 코너는 레시피 영상에 안 넣음(`video_maker.ALT_IN_RECIPE=False`, 사이트 표는 그대로). QC 도 같은 규칙. 백업 `backups\gw_engine_20261215_shorts.py`·`video_maker_20261215_noalt.py`·`WRITING_GUIDE_20261215_shorts.md`. 코너를 따로 주 1~2편 쇼츠로 만드는 것은 남은 일.
 - 성적 자동 판정 엄격하게(`ControlTower\tools\perf_collect.py judge`, 백업 `perf_collect_backup_20261215_strict.py`): 양쪽 각 10편 이상 + 바꾼 쪽 14일 이상, 조회 50 미만 영상 제외, 중앙값 비교, 다른 시험 장치 켜짐/꺼짐을 같게 맞춰 하나씩 비교. 새 판정 '시니어 콜드 오픈'(일·미 30초 유지율).
 - 노래 모음(snb_music_jp)이 Vol.3~11 하나도 안 만들어진 원인: `disk_guard.py` 가 업로드 약 3일 뒤 DJ 스냅숏(NORM 조각)을 지워 4일 묶음+3일 유예 전에 재료가 사라짐 → 일본 NORM_01~05 는 12일 보관(`MUSIC_NORM_KEEP_D`, 백업 `disk_guard_backup_20261215_musicnorm.py`). 지난 Vol.3~11 은 다시 만들 수 없음. Vol.2(mZobRrt82Uo)는 유튜브 처리 멈춤(길이 0) — 지우고 다시 올릴지 사용자 결정 대기.
+
+## 미국 시니어 노출·제목 고침 (2026-12-15 사용자 "미국 확인해서 수정해줘")
+- 확인(최근 28일): 미국 본편 노출 중앙값 5·조회 중앙값 0, 일본은 노출 수천. 들어오는 길은 미·일 모두 쇼츠가 대부분. **미국 채널 조회의 절반 이상이 한국(237) > 미국(138)** — 채널 국가·설명·키워드가 비어 있었음(일본 채널도 비어 있음). 제목이 화면용 3~4단어('G20 Tensions Rise & More | SNB', 'Dental Bills Bite')라 내용·대상이 안 보이고 검색에 안 걸림. 사이트 글 제목은 구체적('Congress Stops 2.3% Medicare Doctor Pay Cut Through March 31, 2027'). 미국 쇼츠 최고 성적도 구체적인 건강 제목(CDC 슈퍼버그 578회).
+- 고침: ① 미국 채널 설정(국가 US·언어 en·설명·키워드, 예전 값 `ControlTower\backups\20261215_us_channel_branding.json`). ② 노예2 `publisher\autometa.py`(백업 `autometa_backup_20261215_ustitle.py`): 미국 본편 제목 = 1번 기사 사이트 글 제목 + ' | SNB Senior News', 설명 목록도 사이트 글 제목(`us_story_titles` = `SeniorNews_Daily_Output\LOCAL_BRIEF\WEST\<날짜>\<MORNING|AFTERNOON>\BLOG_FINAL\ARTICLE_NN.md` title, AI 없음). 사이트 글이 늦게 생기면 안 올라간 회차의 제목·설명만 다시 맞춤. ③ `publisher\yt_shorts.py`(백업 `yt_shorts_backup_20261215_ustitle.py`): 미국 기사별 쇼츠 제목도 사이트 글 제목(`fit_words` 88자, ':' 앞 또는 낱말 경계). ④ 이미 올라간 미국 영상 64편 제목 바꿈(본편 12/01~14 28편·쇼츠 12/12~14 36편, 예전 제목 `ControlTower\backups\20261215_us_retitle.json`, 할당량 약 3,200).
+- 일본 채널도 국가·설명·키워드가 비어 있음 → 같은 설정을 넣을지 사용자에게 물어봄.
+
+## 노래 모음 다시 살림 (2026-12-15 사용자 "자른거 올려, 필요없는거 지워줘")
+- 노예2 엔진 `Downloads\SeniorNews_V28_INTEGRATED\DJMusicCompilation.py`(백업 `_backup_20261215_cut.py`): NORM 조각이 없으면 `_cut_plan` — 회차마다 DJ 프로그램 영상(F:\N2\DJ_PROGRAM_CURRENT\JP) 그대로, 없으면 완성 방송의 DJ 구간을 키프레임에서 무재인코딩으로 잘라 이어 붙임(한 권 안에서는 한 종류만). DJ 프로그램 구조 `CUT_OPEN` 8.07초(오프닝 8.67초 − 겹침 0.6초, 12/13·14 실제 NORM 과 소리 대조), 완성 방송 안 DJ 시작은 perf_collect 구간표(프로그램과 0.1초 안 일치 확인). 곡 목록 카드는 같은 형식 7초 조각으로 맨 앞. 곡 챕터는 실제 곡 WAV 소리 대조로 1초 안 확인. 임시 조각은 끝나면 지움.
+- Vol.9(12/1~4, 64.7분 15곡) 완성 → 12/16 20:00 JST 공개 예약·승인. Vol.10(12/5~8)·11(12/9~12) 만드는 중 → 12/17·18. Vol.3~8(11/7~11/30)은 재료가 없어 못 만듦. Vol.12 부터는 엔진이 자동.
+- 고장 난 Vol.2(mZobRrt82Uo, 한 달째 '처리 중'·길이 0) 유튜브에서 삭제 → 같은 파일 다시 올리기(오늘 20:00 JST 공개, 예전 기록은 `*_deleted_20261215.json`).
+- 지운 것: ControlTower 의 지난 장애 대응 임시 폴더 tmp_oncall* 25개(74MB)·오늘 임시 파일.
