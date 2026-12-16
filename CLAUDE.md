@@ -531,4 +531,5 @@ Claude 제안: 도메인만은 기사 쌓기 시작 시점으로 앞당기기 (�
 - 음악 앱 버튼 = 디토 스마트링크 하나(links.smartlink, ditto.fm/…, 디토 앨범 화면 'Get Your SmartLink', 무료): 발매 전 '미리 저장', 발매 뒤 '음악 앱에서 듣기'. 'Sent to stores' 가 된 뒤에 생김(Processing 중에는 없음). song.link 무료 API 는 2026년에 막힘(401) → 안 씀.
 - 뮤비: 아키 「朝の光」 = 노래 모음 채널(@snbradio_music)에 2026-12-19 0시(한국) 공개 예약, 영상 id 를 AKI_001.json mv.yt 에 넣음(mv.from 전에는 안 보임).
 - 디토 뮤직비디오 배포는 VEVO 전용(채널 99달러 + 영상당 29달러, VEVO 2027년 3월 종료 예정) → 쓰지 않음.
-- 처음 넣은 앨범 9장(12/18 재즈 비 오는 날 ~ 2027-01-01 재즈 가을). 다음 앨범·발매 뒤 링크 채우기는 자동화(노예2 `ControlTower\tools\music_links.py`, 노예1 `DITTO_FACTORY\music_status.py`)가 함.
+- 처음 넣은 앨범 9장(12/18 재즈 비 오는 날 ~ 2027-01-01 재즈 가을)은 손으로 넣음.
+- 자동화(AI 없음): 노예1 `DITTO_FACTORY\music_status.py`(10분마다) → `music_site_export.py` 가 새 앨범 꾸러미(ditto_package 곡 목록·표지·album.json `site_story`)와 `work\smartlinks.json`(음원 컨트롤 타워가 디토에서 `music_status.py smartlink <id> <주소>` 로 기록)을 노예2 `ControlTower\state\music_site\` 로 → 노예2 `ControlTower\tools\music_links.py`(예약 SNB_MusicLinks 매시간, GitHub 열쇠 GITHUB_SITE_TOKEN)가 ① 없는 앨범 json·표지 올림(이야기 없으면 기본 문장) ② 스마트링크 넣음 ③ 발매일~45일 유튜브 Topic 곡 영상 id 를 노래 모음 채널 로그인으로 YouTube API 검색(앨범 재생목록 100단위 → 곡 목록, 못 찾으면 곡마다 100단위, 하루 2,000단위 상한, 6시간마다) ④ `YouTubePublisher\outbox\snb_music_jp\MV_*` 의 uploaded.json 영상 id → mv.yt. 기록 `ControlTower\logs\music_links.log`, 상태 `state\music_site\_site_status.json` → jeff 콘솔 '⑦ 음원' 탭 '사이트 음반 광고' 표.
