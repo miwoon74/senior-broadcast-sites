@@ -14,52 +14,53 @@ KST = timezone(timedelta(hours=9))
 SHOW_BEFORE = 3     # 발매 며칠 전부터 보이나
 BANNER_DAYS = 14    # 발매 뒤 며칠 동안 배너에 띄우나
 
+# 음악 앱 버튼 = 디토 스마트링크(ditto.fm/…) 하나: 발매 전에는 '미리 저장'(Spotify·Apple·YouTube Music·Amazon·Deezer·TIDAL),
+# 발매 뒤에는 각 앱으로 바로 가는 페이지. 디토가 무료로 만들어 줌(디토 앨범 화면 'Get Your SmartLink', 클릭 통계도 디토에서).
 STORES = [("spotify", "Spotify"), ("apple_music", "Apple Music"), ("youtube_music", "YouTube Music"),
-          ("amazon_music", "Amazon Music"), ("line_music", "LINE MUSIC"), ("deezer", "Deezer"),
-          ("tidal", "TIDAL"), ("songlink", "")]
+          ("amazon_music", "Amazon Music"), ("line_music", "LINE MUSIC"), ("deezer", "Deezer"), ("tidal", "TIDAL")]
 
 LABELS = {
-    "ko": {"section": "음악", "new": "새 앨범", "soon": "발매 예정", "out": "지금 듣기", "release": "발매일",
+    "ko": {"go": "음악 앱에서 듣기", "presave": "발매 알림 받기 (미리 저장)", "apps": "Spotify · YouTube Music · Amazon Music · Deezer · TIDAL", "section": "음악", "new": "새 앨범", "soon": "발매 예정", "out": "지금 듣기", "release": "발매일",
            "tracks": "수록곡", "listen_on": "음악 앱에서 듣기", "mv": "뮤직비디오", "play": "재생",
            "wait": "발매일부터 이곳에서 바로 들을 수 있어요.", "wait_links": "음악 앱 연결을 준비하고 있어요. 곧 이곳에 나타납니다.",
            "all": "모든 앨범", "more": "모든 음악 앱", "by": "SNB Radio 음악", "d_before": "{n}일 뒤 발매",
            "intro": "SNB Radio가 만든 음악입니다. 앨범마다 계절과 이야기가 있어요."},
-    "ja": {"section": "音楽", "new": "ニューアルバム", "soon": "発売予定", "out": "いますぐ聴く", "release": "発売日",
+    "ja": {"go": "音楽アプリで聴く", "presave": "発売前に保存する（Pre-save）", "apps": "Spotify・YouTube Music・Amazon Music・Deezer・TIDAL", "section": "音楽", "new": "ニューアルバム", "soon": "発売予定", "out": "いますぐ聴く", "release": "発売日",
            "tracks": "収録曲", "listen_on": "音楽アプリで聴く", "mv": "ミュージックビデオ", "play": "再生",
            "wait": "発売日からここですぐに聴けます。", "wait_links": "音楽アプリへのリンクを準備しています。まもなくここに表示されます。",
            "all": "すべてのアルバム", "more": "すべての音楽アプリ", "by": "SNB Radio ミュージック", "d_before": "あと{n}日で発売",
            "intro": "SNB Radioが届ける音楽です。アルバムごとに季節と物語があります。"},
-    "en": {"section": "Music", "new": "New album", "soon": "Coming soon", "out": "Listen now", "release": "Release date",
+    "en": {"go": "Listen on your music app", "presave": "Pre-save before release", "apps": "Spotify · YouTube Music · Amazon Music · Deezer · TIDAL", "section": "Music", "new": "New album", "soon": "Coming soon", "out": "Listen now", "release": "Release date",
            "tracks": "Tracks", "listen_on": "Listen on your music app", "mv": "Music video", "play": "Play",
            "wait": "You can listen right here from the release date.", "wait_links": "Music app links are on the way and will appear here soon.",
            "all": "All albums", "more": "All music apps", "by": "Music from SNB Radio", "d_before": "Out in {n} days",
            "intro": "Music made by SNB Radio. Every album tells a seasonal story."},
-    "zh-CN": {"section": "音乐", "new": "新专辑", "soon": "即将发行", "out": "立即收听", "release": "发行日期",
+    "zh-CN": {"go": "在音乐应用中收听", "presave": "发行前预存", "apps": "Spotify · YouTube Music · Amazon Music · Deezer · TIDAL", "section": "音乐", "new": "新专辑", "soon": "即将发行", "out": "立即收听", "release": "发行日期",
               "tracks": "曲目", "listen_on": "在音乐应用中收听", "mv": "音乐视频", "play": "播放",
               "wait": "发行当天起即可在这里收听。", "wait_links": "音乐应用链接正在准备中，很快就会出现在这里。",
               "all": "全部专辑", "more": "全部音乐应用", "by": "SNB Radio 音乐", "d_before": "{n}天后发行",
               "intro": "SNB Radio 制作的音乐。每张专辑都有一个季节和一段故事。"},
-    "zh-TW": {"section": "音樂", "new": "新專輯", "soon": "即將發行", "out": "立即收聽", "release": "發行日期",
+    "zh-TW": {"go": "在音樂應用程式收聽", "presave": "發行前預存", "apps": "Spotify · YouTube Music · Amazon Music · Deezer · TIDAL", "section": "音樂", "new": "新專輯", "soon": "即將發行", "out": "立即收聽", "release": "發行日期",
               "tracks": "曲目", "listen_on": "在音樂應用程式收聽", "mv": "音樂影片", "play": "播放",
               "wait": "發行當天起即可在這裡收聽。", "wait_links": "音樂應用程式連結準備中，很快就會出現在這裡。",
               "all": "全部專輯", "more": "全部音樂應用程式", "by": "SNB Radio 音樂", "d_before": "{n}天後發行",
               "intro": "SNB Radio 製作的音樂。每張專輯都有一個季節與一段故事。"},
-    "es": {"section": "Música", "new": "Nuevo álbum", "soon": "Próximamente", "out": "Escuchar ahora", "release": "Fecha de lanzamiento",
+    "es": {"go": "Escuchar en tu app de música", "presave": "Guardar antes del lanzamiento", "apps": "Spotify · YouTube Music · Amazon Music · Deezer · TIDAL", "section": "Música", "new": "Nuevo álbum", "soon": "Próximamente", "out": "Escuchar ahora", "release": "Fecha de lanzamiento",
            "tracks": "Canciones", "listen_on": "Escuchar en tu app de música", "mv": "Videoclip", "play": "Reproducir",
            "wait": "Podrás escucharlo aquí desde el día del lanzamiento.", "wait_links": "Los enlaces a las apps de música aparecerán aquí muy pronto.",
            "all": "Todos los álbumes", "more": "Todas las apps de música", "by": "Música de SNB Radio", "d_before": "Sale en {n} días",
            "intro": "Música creada por SNB Radio. Cada álbum cuenta una historia de su estación."},
-    "fr": {"section": "Musique", "new": "Nouvel album", "soon": "Bientôt disponible", "out": "Écouter maintenant", "release": "Date de sortie",
+    "fr": {"go": "Écouter sur votre appli musicale", "presave": "Pré-enregistrer avant la sortie", "apps": "Spotify · YouTube Music · Amazon Music · Deezer · TIDAL", "section": "Musique", "new": "Nouvel album", "soon": "Bientôt disponible", "out": "Écouter maintenant", "release": "Date de sortie",
            "tracks": "Titres", "listen_on": "Écouter sur votre appli musicale", "mv": "Clip", "play": "Lire",
            "wait": "Vous pourrez l'écouter ici dès le jour de sortie.", "wait_links": "Les liens vers les applis musicales arrivent bientôt ici.",
            "all": "Tous les albums", "more": "Toutes les applis musicales", "by": "Musique de SNB Radio", "d_before": "Sortie dans {n} jours",
            "intro": "Une musique créée par SNB Radio. Chaque album raconte l'histoire d'une saison."},
-    "de": {"section": "Musik", "new": "Neues Album", "soon": "Erscheint bald", "out": "Jetzt anhören", "release": "Erscheinungstag",
+    "de": {"go": "In deiner Musik-App hören", "presave": "Vor dem Erscheinen speichern", "apps": "Spotify · YouTube Music · Amazon Music · Deezer · TIDAL", "section": "Musik", "new": "Neues Album", "soon": "Erscheint bald", "out": "Jetzt anhören", "release": "Erscheinungstag",
            "tracks": "Titel", "listen_on": "In deiner Musik-App hören", "mv": "Musikvideo", "play": "Abspielen",
            "wait": "Ab dem Erscheinungstag kannst du es hier direkt hören.", "wait_links": "Die Links zu den Musik-Apps erscheinen hier in Kürze.",
            "all": "Alle Alben", "more": "Alle Musik-Apps", "by": "Musik von SNB Radio", "d_before": "Erscheint in {n} Tagen",
            "intro": "Musik von SNB Radio. Jedes Album erzählt eine Geschichte seiner Jahreszeit."},
-    "ru": {"section": "Музыка", "new": "Новый альбом", "soon": "Скоро выйдет", "out": "Слушать сейчас", "release": "Дата выхода",
+    "ru": {"go": "Слушать в музыкальном приложении", "presave": "Сохранить до выхода", "apps": "Spotify · YouTube Music · Amazon Music · Deezer · TIDAL", "section": "Музыка", "new": "Новый альбом", "soon": "Скоро выйдет", "out": "Слушать сейчас", "release": "Дата выхода",
            "tracks": "Треки", "listen_on": "Слушать в музыкальном приложении", "mv": "Клип", "play": "Слушать",
            "wait": "Слушать здесь можно будет со дня выхода.", "wait_links": "Ссылки на музыкальные приложения скоро появятся здесь.",
            "all": "Все альбомы", "more": "Все музыкальные приложения", "by": "Музыка SNB Radio", "d_before": "Выйдет через {n} дн.",
@@ -107,7 +108,8 @@ def for_site(albums, site, today=None):
         x["days_left"] = (a["release_d"] - today).days
         x["story_t"] = (a.get("story") or {}).get(lang) or (a.get("story") or {}).get(lang[:2]) or (a.get("story") or {}).get("en", "")
         x["artist_t"] = (a.get("artist_names") or {}).get(lang) or (a.get("artist_names") or {}).get(lang[:2]) or a["artist"]
-        x["stores"] = [(k, n or labels(lang)["more"], a.get("links", {}).get(k)) for k, n in STORES if a.get("links", {}).get(k)]
+        x["stores"] = [(k, n, a.get("links", {}).get(k)) for k, n in STORES if a.get("links", {}).get(k)]
+        x["smartlink"] = a.get("links", {}).get("smartlink", "")
         x["has_player"] = any(t.get("yt") for t in a.get("tracks", []))
         mv = a.get("mv") or {}
         x["mv_on"] = bool(mv.get("yt")) and (not mv.get("from") or datetime.fromisoformat(mv["from"]) <= datetime.now(KST))
@@ -127,4 +129,4 @@ def json_ld(x, abs_url):
             "byArtist": {"@type": "MusicGroup", "name": x["artist"]}, "datePublished": x["release"],
             "genre": x.get("genre"), "numTracks": len(x.get("tracks", [])),
             "track": [{"@type": "MusicRecording", "position": i + 1, "name": t["title"]} for i, t in enumerate(x.get("tracks", []))],
-            "sameAs": [u for _, _, u in x["stores"]] or None}
+            "sameAs": [u for _, _, u in x["stores"]] + ([x["smartlink"]] if x["smartlink"] else []) or None}

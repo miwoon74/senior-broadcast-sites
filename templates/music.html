@@ -11,6 +11,10 @@
         <p class="ma-artist">{{ album.artist_t }}</p>
         <p class="ma-date">{{ ML.release }}: {{ album.release }}{% if not album.out %} · {{ ML.d_before | replace('{n}', album.days_left|string) }}{% endif %}</p>
         {% if album.story_t %}<p class="ma-story">{{ album.story_t }}</p>{% endif %}
+        {% if album.smartlink %}
+        <a class="ma-smart" href="{{ album.smartlink }}" target="_blank" rel="noopener">
+          <span class="ms-big">{{ ML.go if album.out else ML.presave }} →</span><span class="ms-apps">{{ ML.apps }}</span></a>
+        {% endif %}
         {% if album.stores %}
         <div class="ma-stores" aria-label="{{ ML.listen_on }}">
           {% for k, name, u in album.stores %}<a class="ma-store ms-{{ k }}" href="{{ u }}" target="_blank" rel="noopener">{{ name }}</a>{% endfor %}
@@ -30,7 +34,7 @@
       <h2>{{ ML.tracks }}</h2>
       {% if album.has_player %}<div class="ma-frame ma-player" hidden></div>{% endif %}
       {% if not album.out %}<p class="ma-note">{{ ML.wait }}</p>
-      {% elif not album.has_player and not album.stores %}<p class="ma-note">{{ ML.wait_links }}</p>{% endif %}
+      {% elif not album.has_player and not album.stores and not album.smartlink %}<p class="ma-note">{{ ML.wait_links }}</p>{% endif %}
       <ol class="ma-list">
         {% for t in album.tracks %}
         <li>

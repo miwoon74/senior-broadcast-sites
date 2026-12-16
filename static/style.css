@@ -1247,3 +1247,7 @@ html:has(.layout-gw) { font-size: calc(clamp(16px, 0.35vw + 14.5px, 17px) * var(
 .ma-card img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 3px; }
 .mc-title { font-weight: 700; } .mc-sub { font-size: .9rem; opacity: .75; }
 .music-album, .music-list { padding-top: 1.5rem; }
+.ma-smart { display: inline-flex; flex-direction: column; gap: .15rem; margin-top: 1rem; padding: .8rem 1.2rem; border-radius: 6px; background: var(--accent, #1d4ea0); color: #fff !important; text-decoration: none; }
+.ma-smart .ms-big { font-weight: 800; font-size: 1.1rem; }
+.ma-smart .ms-apps { font-size: .85rem; opacity: .9; }
+.ma-smart:hover { filter: brightness(1.08); }

@@ -527,7 +527,8 @@ Claude 제안: 도메인만은 기사 쌓기 시작 시점으로 앞당기기 (�
 - 앨범 하나 = `content/music/<앨범 id>.json`(가수 줄 line·제목·발매일·이야기 ko/ja/en·곡 목록 tracks[{title,sec,yt}]·음악 앱 links·뮤비 mv{yt,title,from}) + 표지 `static/music/<앨범 id>.jpg`(800px). 코드 `music.py`(라벨 9개 언어·보이기 규칙·MusicAlbum 구조화 데이터), 템플릿 `music.html`·`music_list.html`, macros `music_ad`·`album_card`.
 - 사이트별 광고할 가수(sites.json `music_lines`, 사용자 결정): 한국어 = 재즈 BLT·클라라·뽕플래닛, 일본어 = 아키·클라라·재즈·뽕플래닛, 그 밖(영·중·스·프·독·러) = 재즈·뽕플래닛·클라라.
 - 보이기(한국 시간): 발매 3일 전부터 듣기 페이지·'발매 예정' 배너, 발매일부터 '지금 듣기', 배너는 발매 14일까지(그 뒤 다음 앨범, 페이지는 남음). 배너는 한 페이지에 한 번: 기사 옆 칸(slot_side)은 늘, 첫 칸(slot_top)은 애드센스 번호가 없을 때. 메뉴에 '음악'(위·아래 메뉴).
-- 곡 ▶ = 그 곡의 유튜브 Topic 영상(tracks[].yt). 발매 전·영상 id 없을 때는 안내 문구만. 음악 앱 버튼은 links 가 채워지면 나옴.
+- 곡 ▶ = 그 곡의 유튜브 Topic 영상(tracks[].yt). 발매 전·영상 id 없을 때는 안내 문구만.
+- 음악 앱 버튼 = 디토 스마트링크 하나(links.smartlink, ditto.fm/…, 디토 앨범 화면 'Get Your SmartLink', 무료): 발매 전 '미리 저장', 발매 뒤 '음악 앱에서 듣기'. 'Sent to stores' 가 된 뒤에 생김(Processing 중에는 없음). song.link 무료 API 는 2026년에 막힘(401) → 안 씀.
 - 뮤비: 아키 「朝の光」 = 노래 모음 채널(@snbradio_music)에 2026-12-19 0시(한국) 공개 예약, 영상 id 를 AKI_001.json mv.yt 에 넣음(mv.from 전에는 안 보임).
 - 디토 뮤직비디오 배포는 VEVO 전용(채널 99달러 + 영상당 29달러, VEVO 2027년 3월 종료 예정) → 쓰지 않음.
 - 처음 넣은 앨범 9장(12/18 재즈 비 오는 날 ~ 2027-01-01 재즈 가을). 다음 앨범·발매 뒤 링크 채우기는 자동화(노예2 `ControlTower\tools\music_links.py`, 노예1 `DITTO_FACTORY\music_status.py`)가 함.
