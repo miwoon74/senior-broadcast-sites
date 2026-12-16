@@ -1,0 +1,120 @@
+{
+ "id": "PPONG_001",
+ "line": "PPONG",
+ "artist": "PPONG PLANET",
+ "artist_names": {
+  "ko": "뽕플래닛 PPONG PLANET"
+ },
+ "title": "Ppongjjak Planet",
+ "release": "2026-12-28",
+ "genre": "Electronic",
+ "story": {
+  "ko": "한국 뽕짝 리듬과 서양 댄스 음악이 만난 신나는 20곡.",
+  "ja": "韓国のポンチャックと洋楽ダンスが出会った、ノリのいい20曲。",
+  "en": "Twenty party tracks where Korean ppongjjak rhythm meets Western dance music."
+ },
+ "tracks": [
+  {
+   "title": "Bounce Tonight",
+   "sec": 178,
+   "yt": ""
+  },
+  {
+   "title": "Crazy Little World",
+   "sec": 184,
+   "yt": ""
+  },
+  {
+   "title": "Boom Boom Countdown",
+   "sec": 190,
+   "yt": ""
+  },
+  {
+   "title": "Dancing in the Rain",
+   "sec": 218,
+   "yt": ""
+  },
+  {
+   "title": "No Sleep Tonight",
+   "sec": 194,
+   "yt": ""
+  },
+  {
+   "title": "Shake Your Troubles Away",
+   "sec": 187,
+   "yt": ""
+  },
+  {
+   "title": "Midnight Highway",
+   "sec": 203,
+   "yt": ""
+  },
+  {
+   "title": "Everybody Goes Crazy",
+   "sec": 157,
+   "yt": ""
+  },
+  {
+   "title": "Love Is a Rollercoaster",
+   "sec": 185,
+   "yt": ""
+  },
+  {
+   "title": "Money Can’t Buy My Dance",
+   "sec": 190,
+   "yt": ""
+  },
+  {
+   "title": "Dancing Like Nobody Cares",
+   "sec": 187,
+   "yt": ""
+  },
+  {
+   "title": "One More Crazy Night",
+   "sec": 196,
+   "yt": ""
+  },
+  {
+   "title": "Weekend Fever",
+   "sec": 176,
+   "yt": ""
+  },
+  {
+   "title": "Take Me to the Moon",
+   "sec": 198,
+   "yt": ""
+  },
+  {
+   "title": "Goodbye Yesterday",
+   "sec": 191,
+   "yt": ""
+  },
+  {
+   "title": "Seoul Express",
+   "sec": 172,
+   "yt": ""
+  },
+  {
+   "title": "Neon Highway",
+   "sec": 188,
+   "yt": ""
+  },
+  {
+   "title": "Electric Carnival",
+   "sec": 171,
+   "yt": ""
+  },
+  {
+   "title": "Cosmic Ppong",
+   "sec": 247,
+   "yt": ""
+  },
+  {
+   "title": "Organ on Fire",
+   "sec": 194,
+   "yt": ""
+  }
+ ],
+ "links": {},
+ "mv": {}
+}

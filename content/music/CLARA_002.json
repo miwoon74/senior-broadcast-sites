@@ -1,0 +1,80 @@
+{
+ "id": "CLARA_002",
+ "line": "CLARA",
+ "artist": "Clara Winslow",
+ "artist_names": {
+  "ko": "클라라 윈슬로"
+ },
+ "title": "Fade Like Snow",
+ "release": "2026-12-20",
+ "genre": "Pop",
+ "story": {
+  "ko": "옛 영시를 오늘의 말로 다시 부른 겨울 팝 12곡.",
+  "ja": "古い英詩を今の言葉で歌い直した、冬のポップス12曲。",
+  "en": "Twelve winter pop songs that bring old English poems into today's words."
+ },
+ "tracks": [
+  {
+   "title": "Fade Like Snow",
+   "sec": 203,
+   "yt": ""
+  },
+  {
+   "title": "Wreaths of Snow",
+   "sec": 203,
+   "yt": ""
+  },
+  {
+   "title": "A Certain Slant of Light",
+   "sec": 240,
+   "yt": ""
+  },
+  {
+   "title": "Lonely as a Cloud",
+   "sec": 169,
+   "yt": ""
+  },
+  {
+   "title": "Forget Me for a While",
+   "sec": 193,
+   "yt": ""
+  },
+  {
+   "title": "Cloth of Silver Light",
+   "sec": 197,
+   "yt": ""
+  },
+  {
+   "title": "Let Me Count the Ways",
+   "sec": 193,
+   "yt": ""
+  },
+  {
+   "title": "Ten Thousand Miles",
+   "sec": 168,
+   "yt": ""
+  },
+  {
+   "title": "One Singing Hour",
+   "sec": 174,
+   "yt": ""
+  },
+  {
+   "title": "Little Bird of Hope",
+   "sec": 189,
+   "yt": ""
+  },
+  {
+   "title": "Somewhere a Bird Still Sings",
+   "sec": 198,
+   "yt": ""
+  },
+  {
+   "title": "If Winter Comes",
+   "sec": 219,
+   "yt": ""
+  }
+ ],
+ "links": {},
+ "mv": {}
+}

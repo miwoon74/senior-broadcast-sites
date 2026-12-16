@@ -1,0 +1,70 @@
+{
+ "id": "BLT_01",
+ "line": "BLT",
+ "artist": "Blue Lantern Trio",
+ "artist_names": {
+  "ko": "블루 랜턴 트리오"
+ },
+ "title": "Jazz for a Rainy Day",
+ "release": "2026-12-18",
+ "genre": "Jazz",
+ "story": {
+  "ko": "빗소리가 들리는 날, 창가에서 듣는 어쿠스틱 재즈 트리오 10곡.",
+  "ja": "雨の日の窓辺で聴く、アコースティック・ジャズ・トリオの10曲。",
+  "en": "Ten acoustic jazz trio pieces for a rainy day by the window."
+ },
+ "tracks": [
+  {
+   "title": "Rain on the Boulevard",
+   "sec": 219,
+   "yt": ""
+  },
+  {
+   "title": "Window of Blue",
+   "sec": 187,
+   "yt": ""
+  },
+  {
+   "title": "Umbrella for Two",
+   "sec": 160,
+   "yt": ""
+  },
+  {
+   "title": "Puddles at Midnight",
+   "sec": 194,
+   "yt": ""
+  },
+  {
+   "title": "Silver Pavement",
+   "sec": 194,
+   "yt": ""
+  },
+  {
+   "title": "Rain Letters",
+   "sec": 175,
+   "yt": ""
+  },
+  {
+   "title": "After the Thunder",
+   "sec": 204,
+   "yt": ""
+  },
+  {
+   "title": "Clouds in Glass",
+   "sec": 184,
+   "yt": ""
+  },
+  {
+   "title": "The Last Raindrop",
+   "sec": 190,
+   "yt": ""
+  },
+  {
+   "title": "Quiet Storm Cafe",
+   "sec": 199,
+   "yt": ""
+  }
+ ],
+ "links": {},
+ "mv": {}
+}

@@ -1,0 +1,86 @@
+{
+ "id": "AKI_001",
+ "line": "AKI",
+ "artist": "白川アキ",
+ "artist_names": {
+  "ja": "白川アキ",
+  "ko": "시라카와 아키",
+  "en": "Aki Shirakawa"
+ },
+ "title": "朝の光",
+ "release": "2026-12-19",
+ "genre": "J-Pop",
+ "story": {
+  "ko": "도시의 밤을 지나 새벽빛까지. 시라카와 아키의 첫 앨범 12곡.",
+  "ja": "街の夜を抜けて、朝の光へ。白川アキのファーストアルバム、12曲。",
+  "en": "From city nights to the first light of morning: Aki Shirakawa's debut album, 12 songs."
+ },
+ "tracks": [
+  {
+   "title": "朝の光",
+   "sec": 244,
+   "yt": ""
+  },
+  {
+   "title": "冬の駅で",
+   "sec": 284,
+   "yt": ""
+  },
+  {
+   "title": "あなたのいない秋",
+   "sec": 278,
+   "yt": ""
+  },
+  {
+   "title": "雨上がりの街角",
+   "sec": 294,
+   "yt": ""
+  },
+  {
+   "title": "ネオン・アポイントメント",
+   "sec": 201,
+   "yt": ""
+  },
+  {
+   "title": "午前零時のパスワード",
+   "sec": 240,
+   "yt": ""
+  },
+  {
+   "title": "真夜中の料金所",
+   "sec": 199,
+   "yt": ""
+  },
+  {
+   "title": "夜の海へ",
+   "sec": 290,
+   "yt": ""
+  },
+  {
+   "title": "灯りのある部屋",
+   "sec": 224,
+   "yt": ""
+  },
+  {
+   "title": "夜明け前の二人",
+   "sec": 306,
+   "yt": ""
+  },
+  {
+   "title": "海岸線の約束",
+   "sec": 298,
+   "yt": ""
+  },
+  {
+   "title": "雪が消える頃",
+   "sec": 268,
+   "yt": ""
+  }
+ ],
+ "links": {},
+ "mv": {
+  "yt": "",
+  "title": "朝の光",
+  "from": "2026-12-19T00:00:00+09:00"
+ }
+}

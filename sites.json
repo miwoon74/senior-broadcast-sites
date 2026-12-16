@@ -111,7 +111,12 @@
       "youtube_channel": "https://www.youtube.com/@snbnews_en",
       "x_account": "",
       "facebook_page": "https://www.facebook.com/seniornewsbureau",
-      "instagram": "https://www.instagram.com/seniornewsbureau/"
+      "instagram": "https://www.instagram.com/seniornewsbureau/",
+      "music_lines": [
+        "BLT",
+        "CLARA",
+        "PPONG"
+      ]
     },
     {
       "id": "jp",
@@ -226,7 +231,13 @@
       "youtube_channel": "https://www.youtube.com/@snbnews_jp",
       "x_account": "snb_newsbase",
       "facebook_page": "https://www.facebook.com/profile.php?id=61595950992970",
-      "instagram": "https://www.instagram.com/seniornewsbureau_jp/"
+      "instagram": "https://www.instagram.com/seniornewsbureau_jp/",
+      "music_lines": [
+        "AKI",
+        "CLARA",
+        "BLT",
+        "PPONG"
+      ]
     },
     {
       "id": "kr",
@@ -363,7 +374,12 @@
       "x_account": "",
       "facebook_page": "https://www.facebook.com/profile.php?id=61596578845363",
       "instagram": "https://www.instagram.com/todayspastnews_kr/",
-      "band": "https://band.us/band/105074467"
+      "band": "https://band.us/band/105074467",
+      "music_lines": [
+        "BLT",
+        "CLARA",
+        "PPONG"
+      ]
     },
     {
       "id": "us",
@@ -481,7 +497,12 @@
       "youtube_channel": "https://www.youtube.com/@timemachinenews_en",
       "x_account": "",
       "facebook_page": "https://www.facebook.com/profile.php?id=61596370224932",
-      "instagram": "https://www.instagram.com/todayspastnews_us/"
+      "instagram": "https://www.instagram.com/todayspastnews_us/",
+      "music_lines": [
+        "BLT",
+        "CLARA",
+        "PPONG"
+      ]
     },
     {
       "id": "jp",
@@ -599,7 +620,13 @@
       "youtube_channel": "https://www.youtube.com/@timemachinenews_jp",
       "x_account": "snb_newsbase",
       "facebook_page": "https://www.facebook.com/profile.php?id=61595917694630",
-      "instagram": "https://www.instagram.com/todayspastnews_jp/"
+      "instagram": "https://www.instagram.com/todayspastnews_jp/",
+      "music_lines": [
+        "AKI",
+        "CLARA",
+        "BLT",
+        "PPONG"
+      ]
     },
     {
       "id": "kr",
@@ -715,7 +742,12 @@
       "facebook_page": "https://www.facebook.com/profile.php?id=61596066857745",
       "instagram": "https://www.instagram.com/grandmarecipes_kr/",
       "lang_name": "한국어",
-      "band": "https://band.us/band/105074530"
+      "band": "https://band.us/band/105074530",
+      "music_lines": [
+        "BLT",
+        "CLARA",
+        "PPONG"
+      ]
     },
     {
       "id": "jp",
@@ -831,7 +863,13 @@
       "x_account": "",
       "facebook_page": "https://www.facebook.com/profile.php?id=61596247989237",
       "instagram": "https://www.instagram.com/grandmawellness_jp/",
-      "lang_name": "日本語"
+      "lang_name": "日本語",
+      "music_lines": [
+        "AKI",
+        "CLARA",
+        "BLT",
+        "PPONG"
+      ]
     },
     {
       "id": "us",
@@ -947,7 +985,12 @@
       "x_account": "",
       "facebook_page": "https://www.facebook.com/profile.php?id=61596086476950",
       "instagram": "https://www.instagram.com/grandmawellness_us/",
-      "lang_name": "English"
+      "lang_name": "English",
+      "music_lines": [
+        "BLT",
+        "CLARA",
+        "PPONG"
+      ]
     },
     {
       "id": "cn",
@@ -1048,7 +1091,12 @@
       "x_account": "",
       "facebook_page": "",
       "instagram": "",
-      "lang_name": "简体中文"
+      "lang_name": "简体中文",
+      "music_lines": [
+        "BLT",
+        "CLARA",
+        "PPONG"
+      ]
     },
     {
       "id": "tw",
@@ -1151,7 +1199,12 @@
       "x_account": "",
       "facebook_page": "",
       "instagram": "",
-      "lang_name": "繁體中文"
+      "lang_name": "繁體中文",
+      "music_lines": [
+        "BLT",
+        "CLARA",
+        "PPONG"
+      ]
     },
     {
       "id": "es",
@@ -1255,7 +1308,12 @@
       "x_account": "",
       "facebook_page": "",
       "instagram": "",
-      "lang_name": "Español"
+      "lang_name": "Español",
+      "music_lines": [
+        "BLT",
+        "CLARA",
+        "PPONG"
+      ]
     },
     {
       "id": "fr",
@@ -1359,7 +1417,12 @@
       "x_account": "",
       "facebook_page": "",
       "instagram": "",
-      "lang_name": "Français"
+      "lang_name": "Français",
+      "music_lines": [
+        "BLT",
+        "CLARA",
+        "PPONG"
+      ]
     },
     {
       "id": "de",
@@ -1463,7 +1526,12 @@
       "x_account": "",
       "facebook_page": "",
       "instagram": "",
-      "lang_name": "Deutsch"
+      "lang_name": "Deutsch",
+      "music_lines": [
+        "BLT",
+        "CLARA",
+        "PPONG"
+      ]
     },
     {
       "id": "ru",
@@ -1565,7 +1633,12 @@
       "x_account": "",
       "facebook_page": "",
       "instagram": "",
-      "lang_name": "Русский"
+      "lang_name": "Русский",
+      "music_lines": [
+        "BLT",
+        "CLARA",
+        "PPONG"
+      ]
     }
   ],
   "properties": [

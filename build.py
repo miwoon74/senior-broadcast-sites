@@ -20,6 +20,7 @@ from pathlib import Path
 from xml.sax.saxutils import escape
 
 import markdown
+import music
 from jinja2.utils import htmlsafe_json_dumps
 from markdown.extensions.toc import slugify_unicode
 from html import unescape
@@ -1229,6 +1230,7 @@ class Builder:
             fragment=self.preview,
             path=out_path,
             canonical=self.abs_url(out_path),
+            music_once={},   # 2026-12-16 한 페이지에 음반 배너는 한 번만
             promo_seed=int(hashlib.sha1(out_path.encode()).hexdigest()[:6], 16),
             show_placeholders=self.config.get("show_placeholders", True),
             asset=lambda p: prefix + "assets/" + p + asset_version(p),
@@ -1409,6 +1411,17 @@ class Builder:
                          "logo": self.abs_url("assets/" + site["favicon"]) if site.get("favicon") else "",
                          "same_as": same, "about": self.abs_url(f"{site['base']}/about.html")}
         common["GL"] = geo_labels(site["lang"])
+        # 2026-12-16 음반 광고·듣기 페이지 (music.py, content/music/*.json)
+        music_vis, music_banner = music.for_site(self.music, site)
+        common.update(music_banner=music_banner, ML=music.labels(site["lang"]), music_albums=music_vis)
+        for x in music_vis:
+            self.render("music.html", x["path"], page_title=f"{x['title']} · {x['artist_t']}",
+                        description=x["story_t"] or x["title"], nav="music", album=x,
+                        og_image=self.abs_url("assets/" + x["cover_src"]),
+                        music_ld=music.json_ld(x, self.abs_url(x["path"])), lastmod=x["release"], **common)
+        if music_vis:
+            self.render("music_list.html", f"{site['base']}/music/index.html", page_title=common["ML"]["section"],
+                        description=common["ML"]["intro"], nav="music", **common)
         public = [x for x in arts if not x["sample"] and not x["review"]]
         self.llms[site["base"]] = {"site": site, "home": home_abs, "arts": public[:50],
                                    "sections": [x for x in common["sections"]]}
@@ -1616,6 +1629,7 @@ class Builder:
             s["src"] = f"{s['property']}/{s['id']}"                   # 기사 폴더: content/<브랜드>/<나라>
             s["base"] = s["id"] if self.prop else s["src"]            # 사이트 주소 경로
             sites.append(s)
+        self.music = music.load(CONTENT)
         self.sites_by_prop = {}
         for s in sites:
             self.sites_by_prop.setdefault(s["property"], []).append(s)

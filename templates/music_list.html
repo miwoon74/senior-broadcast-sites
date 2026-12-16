@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block main %}
+<div class="wrap">
+  <section class="story music-list">
+    <header class="story-head"><h1 class="story-title">{{ ML.section }}</h1><p class="ma-story">{{ ML.intro }}</p></header>
+    <div class="ma-grid">{% for o in music_albums %}{{ m.album_card(o) }}{% endfor %}</div>
+  </section>
+</div>
+{% endblock %}

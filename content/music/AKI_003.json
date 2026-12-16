@@ -1,0 +1,82 @@
+{
+ "id": "AKI_003",
+ "line": "AKI",
+ "artist": "白川アキ",
+ "artist_names": {
+  "ja": "白川アキ",
+  "ko": "시라카와 아키",
+  "en": "Aki Shirakawa"
+ },
+ "title": "冬灯り",
+ "release": "2026-12-26",
+ "genre": "J-Pop",
+ "story": {
+  "ko": "성탄 다음 날부터 새해 첫 해돋이까지, 겨울 도쿄의 불빛을 노래한 12곡.",
+  "ja": "聖夜のあとから初日の出まで、冬の東京の灯りを歌う12曲。",
+  "en": "From the day after Christmas to the first sunrise of the year: 12 songs of winter lights in Tokyo."
+ },
+ "tracks": [
+  {
+   "title": "冬灯り",
+   "sec": 254,
+   "yt": ""
+  },
+  {
+   "title": "聖夜のあとで",
+   "sec": 230,
+   "yt": ""
+  },
+  {
+   "title": "白い息",
+   "sec": 237,
+   "yt": ""
+  },
+  {
+   "title": "雪の湾岸線",
+   "sec": 253,
+   "yt": ""
+  },
+  {
+   "title": "湯気の窓",
+   "sec": 224,
+   "yt": ""
+  },
+  {
+   "title": "年の瀬の街",
+   "sec": 223,
+   "yt": ""
+  },
+  {
+   "title": "冬の星座",
+   "sec": 243,
+   "yt": ""
+  },
+  {
+   "title": "港の雪",
+   "sec": 225,
+   "yt": ""
+  },
+  {
+   "title": "雪の夜のラジオ",
+   "sec": 250,
+   "yt": ""
+  },
+  {
+   "title": "鐘が鳴るまで",
+   "sec": 246,
+   "yt": ""
+  },
+  {
+   "title": "雪明かり",
+   "sec": 218,
+   "yt": ""
+  },
+  {
+   "title": "初日の出",
+   "sec": 244,
+   "yt": ""
+  }
+ ],
+ "links": {},
+ "mv": {}
+}

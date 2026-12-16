@@ -1,0 +1,70 @@
+{
+ "id": "BLT_02",
+ "line": "BLT",
+ "artist": "Blue Lantern Trio",
+ "artist_names": {
+  "ko": "블루 랜턴 트리오"
+ },
+ "title": "Jazz for the Open Road",
+ "release": "2026-12-25",
+ "genre": "Jazz",
+ "story": {
+  "ko": "끝없이 이어지는 길 위에서 듣는 드라이브 재즈 10곡.",
+  "ja": "どこまでも続く道を走る、ドライブのためのジャズ10曲。",
+  "en": "Ten jazz tracks for a long drive on the open road."
+ },
+ "tracks": [
+  {
+   "title": "Highway in Gold",
+   "sec": 210,
+   "yt": ""
+  },
+  {
+   "title": "Exit 42",
+   "sec": 267,
+   "yt": ""
+  },
+  {
+   "title": "Coastal Highway",
+   "sec": 205,
+   "yt": ""
+  },
+  {
+   "title": "Night Mileage",
+   "sec": 274,
+   "yt": ""
+  },
+  {
+   "title": "City Lights Passing",
+   "sec": 220,
+   "yt": ""
+  },
+  {
+   "title": "Sunday Motorway",
+   "sec": 217,
+   "yt": ""
+  },
+  {
+   "title": "Open Road Waltz",
+   "sec": 199,
+   "yt": ""
+  },
+  {
+   "title": "Neon Rest Stop",
+   "sec": 279,
+   "yt": ""
+  },
+  {
+   "title": "Miles of Sunrise",
+   "sec": 207,
+   "yt": ""
+  },
+  {
+   "title": "Green Light Again",
+   "sec": 278,
+   "yt": ""
+  }
+ ],
+ "links": {},
+ "mv": {}
+}

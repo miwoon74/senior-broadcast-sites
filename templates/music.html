@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block jsonld %}<script type="application/ld+json">{{ music_ld | ld }}</script>{% endblock %}
+{% block main %}
+<div class="wrap">
+  <article class="story music-album">
+    <div class="ma-head">
+      <img class="ma-cover" src="{{ root }}assets/{{ album.cover_src }}" alt="{{ album.title }}" width="600" height="600">
+      <div class="ma-info">
+        <p class="ma-kicker">{{ ML.out if album.out else ML.soon }} · {{ ML.by }}</p>
+        <h1 class="story-title ma-title">{{ album.title }}</h1>
+        <p class="ma-artist">{{ album.artist_t }}</p>
+        <p class="ma-date">{{ ML.release }}: {{ album.release }}{% if not album.out %} · {{ ML.d_before | replace('{n}', album.days_left|string) }}{% endif %}</p>
+        {% if album.story_t %}<p class="ma-story">{{ album.story_t }}</p>{% endif %}
+        {% if album.stores %}
+        <div class="ma-stores" aria-label="{{ ML.listen_on }}">
+          {% for k, name, u in album.stores %}<a class="ma-store ms-{{ k }}" href="{{ u }}" target="_blank" rel="noopener">{{ name }}</a>{% endfor %}
+        </div>
+        {% endif %}
+      </div>
+    </div>
+
+    {% if album.mv_on %}
+    <section class="ma-mv">
+      <h2>{{ ML.mv }}{% if album.mv.title %}: {{ album.mv.title }}{% endif %}</h2>
+      <div class="ma-frame"><iframe src="https://www.youtube.com/embed/{{ album.mv.yt }}?rel=0" title="{{ album.mv.title or album.title }}" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+    </section>
+    {% endif %}
+
+    <section class="ma-tracks">
+      <h2>{{ ML.tracks }}</h2>
+      {% if album.has_player %}<div class="ma-frame ma-player" hidden></div>{% endif %}
+      {% if not album.out %}<p class="ma-note">{{ ML.wait }}</p>
+      {% elif not album.has_player and not album.stores %}<p class="ma-note">{{ ML.wait_links }}</p>{% endif %}
+      <ol class="ma-list">
+        {% for t in album.tracks %}
+        <li>
+          {% if t.yt %}<button type="button" class="ma-play" data-yt="{{ t.yt }}" aria-label="{{ ML.play }}: {{ t.title }}">▶</button>{% else %}<span class="ma-play off" aria-hidden="true">♪</span>{% endif %}
+          <span class="ma-t">{{ t.title }}</span>
+          {% if t.sec %}<span class="ma-len">{{ (t.sec // 60)|int }}:{{ '%02d' % ((t.sec % 60)|int) }}</span>{% endif %}
+        </li>
+        {% endfor %}
+      </ol>
+    </section>
+
+    {% set others = music_albums | rejectattr('id', 'equalto', album.id) | list %}
+    {% if others %}
+    <section class="ma-others">
+      <h2>{{ ML.all }}</h2>
+      <div class="ma-grid">{% for o in others[:6] %}{{ m.album_card(o) }}{% endfor %}</div>
+    </section>
+    {% endif %}
+  </article>
+</div>
+{% endblock %}

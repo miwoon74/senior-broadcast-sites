@@ -188,3 +188,19 @@
     if (e.key === 'Escape') document.querySelectorAll('details.lang-pick[open]').forEach(function (d) { d.removeAttribute('open'); });
   });
 })();
+
+/* 2026-12-16 음악 듣기 페이지: 곡 ▶ 를 누르면 위 플레이어에서 그 곡(유튜브 Topic 곡 영상) 재생 */
+(function () {
+  var box = document.querySelector('.ma-player');
+  if (!box) return;
+  document.querySelectorAll('.ma-play[data-yt]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('.ma-play.on').forEach(function (x) { x.classList.remove('on'); });
+      b.classList.add('on');
+      box.hidden = false;
+      box.innerHTML = '<iframe src="https://www.youtube.com/embed/' + b.getAttribute('data-yt') +
+        '?autoplay=1&rel=0" title="' + (b.getAttribute('aria-label') || '') + '" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+      box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+  });
+})();

@@ -132,6 +132,7 @@
         {% for sec in sections %}
         <a class="sec-{{ sec.id }}" href="{{ url(site.base ~ '/' ~ sec.id ~ '/index.html') }}" {% if nav == sec.id %}aria-current="page"{% endif %}>{{ sec.label }}</a>
         {% endfor %}
+        {% if music_albums %}<a class="sec-music" href="{{ url(site.base ~ '/music/index.html') }}" {% if nav == 'music' %}aria-current="page"{% endif %}>{{ ML.section }}</a>{% endif %}
         {% for pg in site.extra_pages or [] %}
         <a href="{{ url(site.base ~ '/' ~ pg.id ~ '.html') }}" {% if nav == pg.id %}aria-current="page"{% endif %}>{{ pg.label }}</a>
         {% endfor %}
@@ -209,6 +210,8 @@
       {% else %}{% if sec.id == 'recipe' %}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z"/><path d="M6 17h12"/></svg>{% else %}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>{% endif %}{% endif %}
       <span>{{ sec.label }}</span></a>
     {% endfor %}
+    {% if music_albums %}<a class="sec-music" href="{{ url(site.base ~ '/music/index.html') }}" {% if nav == 'music' %}aria-current="page"{% endif %}>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span>{{ ML.section }}</span></a>{% endif %}
     <button type="button" data-fontsize aria-label="{{ L.font_size }}">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 14h-5"/><path d="M16 16v-3.5a2.5 2.5 0 0 1 5 0V16"/><path d="M4.5 13h6"/><path d="m3 16 4.5-9 4.5 9"/></svg><span>{{ L.font_size }}</span></button>
   </nav>

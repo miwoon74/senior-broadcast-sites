@@ -1,0 +1,80 @@
+{
+ "id": "CLARA_003",
+ "line": "CLARA",
+ "artist": "Clara Winslow",
+ "artist_names": {
+  "ko": "클라라 윈슬로"
+ },
+ "title": "Before the Bells",
+ "release": "2026-12-27",
+ "genre": "Pop",
+ "story": {
+  "ko": "한 해의 끝, 종이 울리기 전의 마음을 담은 12곡.",
+  "ja": "年の瀬の鐘が鳴る前に、一年を見送る気持ちを歌う12曲。",
+  "en": "Twelve songs for the last days of the year, before the bells ring."
+ },
+ "tracks": [
+  {
+   "title": "Before the Bells",
+   "sec": 212,
+   "yt": ""
+  },
+  {
+   "title": "The Last Bird of December",
+   "sec": 204,
+   "yt": ""
+  },
+  {
+   "title": "December Doesn't Remember",
+   "sec": 174,
+   "yt": ""
+  },
+  {
+   "title": "All the Faces in the Crowd",
+   "sec": 198,
+   "yt": ""
+  },
+  {
+   "title": "White on the Rooftops",
+   "sec": 188,
+   "yt": ""
+  },
+  {
+   "title": "Only With Your Eyes",
+   "sec": 158,
+   "yt": ""
+  },
+  {
+   "title": "The Year You Were Away",
+   "sec": 180,
+   "yt": ""
+  },
+  {
+   "title": "While the Night Is Young",
+   "sec": 159,
+   "yt": ""
+  },
+  {
+   "title": "Two Clocks, One Midnight",
+   "sec": 190,
+   "yt": ""
+  },
+  {
+   "title": "After the Party",
+   "sec": 203,
+   "yt": ""
+  },
+  {
+   "title": "Only a Night Away",
+   "sec": 207,
+   "yt": ""
+  },
+  {
+   "title": "Morning, January",
+   "sec": 177,
+   "yt": ""
+  }
+ ],
+ "links": {},
+ "mv": {}
+}

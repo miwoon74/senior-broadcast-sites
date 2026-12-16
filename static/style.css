@@ -1207,3 +1207,43 @@ html:has(.layout-gw) { font-size: calc(clamp(16px, 0.35vw + 14.5px, 17px) * var(
 /* 2026-12-14 기사 아래 팔로우 안내 한 줄 */
 .follow-line { margin: 1rem 0 0; font-size: .95rem; color: var(--muted, #555); }
 .follow-line a { font-weight: 600; }
+
+/* 2026-12-16 음반 광고·듣기 페이지 */
+.ad-music .mb-link { display: grid; grid-template-columns: 7rem 1fr; gap: .9rem; align-items: center; text-decoration: none; color: inherit; }
+.ad-music img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 3px; display: block; }
+.ad-music .mb-text { display: flex; flex-direction: column; gap: .2rem; min-width: 0; }
+.ad-music .mb-title { font-weight: 800; font-size: 1.15rem; line-height: 1.3; }
+.ad-music .mb-artist { opacity: .8; }
+.ad-music .mb-cta { margin-top: .35rem; font-weight: 700; color: var(--accent, #1d4ea0); }
+.ad-music .mb-link:hover .mb-title { text-decoration: underline; }
+.ad-side.ad-music .mb-link { grid-template-columns: 1fr; }
+.music-album .ma-head { display: grid; grid-template-columns: minmax(0, 18rem) 1fr; gap: 1.5rem; align-items: start; }
+@media (max-width: 640px) { .music-album .ma-head { grid-template-columns: 1fr; } .music-album .ma-cover { max-width: 20rem; } }
+.ma-cover { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 4px; display: block; }
+.ma-kicker { margin: 0; font-size: .9rem; opacity: .75; }
+.ma-title { margin: .2rem 0 .3rem; }
+.ma-artist { margin: 0; font-size: 1.15rem; font-weight: 700; }
+.ma-date { margin: .3rem 0 0; opacity: .8; }
+.ma-story { margin: .8rem 0 0; line-height: 1.7; }
+.ma-stores { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+.ma-store { display: inline-block; padding: .5rem .9rem; border: 1px solid var(--line, #ccc); border-radius: 999px; text-decoration: none; color: inherit; font-weight: 700; }
+.ma-store:hover { background: var(--line, #eee); }
+.ms-spotify { border-color: #1db954; } .ms-youtube_music { border-color: #ff0000; } .ms-apple_music { border-color: #fa2d48; }
+.ma-mv, .ma-tracks, .ma-others { margin-top: 2rem; }
+.ma-mv h2, .ma-tracks h2, .ma-others h2 { font-size: 1.3rem; border-bottom: 2px solid var(--line, #ddd); padding-bottom: .3rem; }
+.ma-frame { position: relative; aspect-ratio: 16 / 9; background: #000; border-radius: 4px; overflow: hidden; margin: .8rem 0; }
+.ma-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.ma-note { opacity: .8; }
+.ma-list { list-style: none; padding: 0; margin: 0; counter-reset: t; }
+.ma-list li { display: flex; align-items: center; gap: .7rem; padding: .55rem 0; border-bottom: 1px solid var(--line, #e5e5e5); counter-increment: t; }
+.ma-list li::before { content: counter(t); width: 1.6rem; text-align: right; opacity: .6; font-variant-numeric: tabular-nums; }
+.ma-play { width: 2.2rem; height: 2.2rem; border-radius: 50%; border: 1px solid currentColor; background: none; color: inherit; cursor: pointer; font-size: .85rem; flex: none; }
+.ma-play.off { display: inline-flex; align-items: center; justify-content: center; opacity: .35; border-style: dashed; cursor: default; }
+.ma-play.on { background: var(--accent, #1d4ea0); color: #fff; border-color: transparent; }
+.ma-t { flex: 1; font-weight: 600; }
+.ma-len { opacity: .6; font-variant-numeric: tabular-nums; }
+.ma-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: 1rem; margin-top: .8rem; }
+.ma-card { display: flex; flex-direction: column; gap: .25rem; text-decoration: none; color: inherit; }
+.ma-card img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 3px; }
+.mc-title { font-weight: 700; } .mc-sub { font-size: .9rem; opacity: .75; }
+.music-album, .music-list { padding-top: 1.5rem; }

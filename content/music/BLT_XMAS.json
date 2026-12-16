@@ -1,0 +1,95 @@
+{
+ "id": "BLT_XMAS",
+ "line": "BLT",
+ "artist": "Blue Lantern Trio",
+ "artist_names": {
+  "ko": "블루 랜턴 트리오"
+ },
+ "title": "Carols by Lantern Light",
+ "release": "2026-12-19",
+ "genre": "Jazz",
+ "story": {
+  "ko": "등불 아래에서 듣는, 작은 재즈 트리오의 크리스마스 캐럴 15곡.",
+  "ja": "ランタンの灯りで聴く、ジャズ・トリオのクリスマス・キャロル15曲。",
+  "en": "Fifteen Christmas carols played by a small jazz trio, by lantern light."
+ },
+ "tracks": [
+  {
+   "title": "Silent Night",
+   "sec": 139,
+   "yt": ""
+  },
+  {
+   "title": "Jingle Bells",
+   "sec": 200,
+   "yt": ""
+  },
+  {
+   "title": "Deck the Halls",
+   "sec": 192,
+   "yt": ""
+  },
+  {
+   "title": "The First Noel",
+   "sec": 185,
+   "yt": ""
+  },
+  {
+   "title": "Joy to the World",
+   "sec": 177,
+   "yt": ""
+  },
+  {
+   "title": "God Rest Ye Merry Gentlemen",
+   "sec": 207,
+   "yt": ""
+  },
+  {
+   "title": "We Three Kings",
+   "sec": 204,
+   "yt": ""
+  },
+  {
+   "title": "O Holy Night",
+   "sec": 219,
+   "yt": ""
+  },
+  {
+   "title": "Hark! the Herald Angels Sing",
+   "sec": 198,
+   "yt": ""
+  },
+  {
+   "title": "Angels We Have Heard on High",
+   "sec": 214,
+   "yt": ""
+  },
+  {
+   "title": "Good King Wenceslas",
+   "sec": 202,
+   "yt": ""
+  },
+  {
+   "title": "O Come All Ye Faithful",
+   "sec": 172,
+   "yt": ""
+  },
+  {
+   "title": "Away in a Manger",
+   "sec": 208,
+   "yt": ""
+  },
+  {
+   "title": "What Child Is This",
+   "sec": 215,
+   "yt": ""
+  },
+  {
+   "title": "O Come, O Come, Emmanuel",
+   "sec": 219,
+   "yt": ""
+  }
+ ],
+ "links": {},
+ "mv": {}
+}

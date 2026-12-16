@@ -56,8 +56,34 @@
 {% endif %}
 {%- endmacro %}
 
+{# 2026-12-16 음반 광고: 사이드 칸(기사 옆)은 늘, 첫 칸(slot_top)은 애드센스가 없을 때 #}
+{% macro music_ad(kind='wide') -%}
+{% set x = music_banner %}{% set _ = music_once.update(done=1) %}
+<aside class="ad ad-{{ kind }} ad-music">
+  <span class="ad-label">{{ ML.new }}</span>
+  <a class="mb-link" href="{{ url(x.path) }}">
+    <img src="{{ root }}assets/{{ x.cover_src }}" alt="" loading="lazy" width="600" height="600">
+    <span class="mb-text">
+      <span class="mb-title">{{ x.title }}</span>
+      <span class="mb-artist">{{ x.artist_t }}</span>
+      <span class="mb-cta">{% if x.out %}{{ ML.out }} →{% else %}{{ ML.release }} {{ x.release }}{% endif %}</span>
+    </span>
+  </a>
+</aside>
+{%- endmacro %}
+
+{% macro album_card(o) -%}
+<a class="ma-card" href="{{ url(o.path) }}">
+  <img src="{{ root }}assets/{{ o.cover_src }}" alt="" loading="lazy" width="600" height="600">
+  <span class="mc-title">{{ o.title }}</span>
+  <span class="mc-sub">{{ o.artist_t }} · {{ o.release }}{% if not o.out %} · {{ ML.soon }}{% endif %}</span>
+</a>
+{%- endmacro %}
+
 {% macro ad(slot_key, kind='wide') -%}
-{% if site.ads.adsense_client and site.ads[slot_key] %}
+{% if music_banner and not music_once.get('done') and (slot_key == 'slot_side' or (slot_key == 'slot_top' and not (site.ads.adsense_client and site.ads[slot_key]))) %}
+{{ music_ad(kind) }}
+{% elif site.ads.adsense_client and site.ads[slot_key] %}
 <aside class="ad ad-{{ kind }}" aria-label="{{ L.ad }}">
   <span class="ad-label">{{ L.ad }}</span>
   <ins class="adsbygoogle" style="display:block" data-ad-client="{{ site.ads.adsense_client }}" data-ad-slot="{{ site.ads[slot_key] }}" data-ad-format="auto" data-full-width-responsive="true"></ins>

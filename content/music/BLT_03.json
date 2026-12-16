@@ -1,0 +1,70 @@
+{
+ "id": "BLT_03",
+ "line": "BLT",
+ "artist": "Blue Lantern Trio",
+ "artist_names": {
+  "ko": "블루 랜턴 트리오"
+ },
+ "title": "Autumn Light Jazz",
+ "release": "2027-01-01",
+ "genre": "Jazz",
+ "story": {
+  "ko": "단풍길과 오후 햇살을 담은 가을 재즈 10곡.",
+  "ja": "紅葉の道と午後の陽ざしを描いた、秋のジャズ10曲。",
+  "en": "Ten autumn jazz pieces of maple lanes and warm afternoon light."
+ },
+ "tracks": [
+  {
+   "title": "Golden Maple",
+   "sec": 185,
+   "yt": ""
+  },
+  {
+   "title": "October Sun",
+   "sec": 178,
+   "yt": ""
+  },
+  {
+   "title": "Amber Footsteps",
+   "sec": 200,
+   "yt": ""
+  },
+  {
+   "title": "Maple Lane Waltz",
+   "sec": 198,
+   "yt": ""
+  },
+  {
+   "title": "Cider and Sunlight",
+   "sec": 202,
+   "yt": ""
+  },
+  {
+   "title": "Leaves in Flight",
+   "sec": 192,
+   "yt": ""
+  },
+  {
+   "title": "Park Bench Poetry",
+   "sec": 189,
+   "yt": ""
+  },
+  {
+   "title": "Harvest Sky",
+   "sec": 187,
+   "yt": ""
+  },
+  {
+   "title": "Copper Horizon",
+   "sec": 203,
+   "yt": ""
+  },
+  {
+   "title": "Last Warm Afternoon",
+   "sec": 243,
+   "yt": ""
+  }
+ ],
+ "links": {},
+ "mv": {}
+}
