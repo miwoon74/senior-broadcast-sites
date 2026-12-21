@@ -1,0 +1,80 @@
+{
+ "id": "PPONG_002",
+ "line": "PPONG",
+ "artist": "PPONG PLANET",
+ "artist_names": {
+  "ko": "뽕플래닛 PPONG PLANET"
+ },
+ "title": "Monday Ppong Parade",
+ "release": "2027-01-04",
+ "genre": "Electronic",
+ "story": {
+  "ko": "뽕플래닛 PPONG PLANET의 새 앨범 「Monday Ppong Parade」, 12곡.",
+  "ja": "PPONG PLANETのアルバム『Monday Ppong Parade』、全12曲。",
+  "en": "“Monday Ppong Parade” by PPONG PLANET: 12 songs."
+ },
+ "tracks": [
+  {
+   "title": "Monday Has Maracas",
+   "sec": 181,
+   "yt": ""
+  },
+  {
+   "title": "Coffee With Two Left Feet",
+   "sec": 196,
+   "yt": ""
+  },
+  {
+   "title": "My Calendar Needs Sneakers",
+   "sec": 150,
+   "yt": ""
+  },
+  {
+   "title": "Brass Breakfast Brigade",
+   "sec": 172,
+   "yt": ""
+  },
+  {
+   "title": "Salad Meets the Doughnut",
+   "sec": 180,
+   "yt": ""
+  },
+  {
+   "title": "The Boss Brought Tambourines",
+   "sec": 166,
+   "yt": ""
+  },
+  {
+   "title": "Jogging With a Sandwich",
+   "sec": 196,
+   "yt": ""
+  },
+  {
+   "title": "Pocket Trumpet Traffic Jam",
+   "sec": 162,
+   "yt": ""
+  },
+  {
+   "title": "Grandma Stole the DJ Booth",
+   "sec": 182,
+   "yt": ""
+  },
+  {
+   "title": "My Wallet Learned the Samba",
+   "sec": 163,
+   "yt": ""
+  },
+  {
+   "title": "Tuesday Can Bring Cookies",
+   "sec": 204,
+   "yt": ""
+  },
+  {
+   "title": "The Confetti Department",
+   "sec": 186,
+   "yt": ""
+  }
+ ],
+ "links": {},
+ "mv": {}
+}
