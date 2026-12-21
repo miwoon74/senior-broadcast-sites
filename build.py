@@ -26,6 +26,7 @@ from markdown.extensions.toc import slugify_unicode
 from html import unescape
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "tools"))
+from seo_geo_policy import article_policy, load_trends, public_translation
 from charts import render_charts  # noqa: E402  기사 속 ```chart``` 블록 → 그래프
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
@@ -50,6 +51,7 @@ TEMPLATES = ROOT / "templates"
 STATIC = ROOT / "static"
 OUT = ROOT / "public"
 PER_PAGE = 20
+DAILY_TRENDS = load_trends(ROOT / 'seo_trends_daily.json')
 
 # 2026-11-28 사용자 "사이트에 날짜별로 검색할 수 있는 기능을 넣었으면 해. 일렬로 배치하면 보기 힘드니까":
 # 코너 목록·날짜별 쪽 위에 달 달력(방송 있는 날만 눌림, 편수 표시) + 날짜 입력칸, 날짜별 쪽(/<코너>/day/YYYY-MM-DD.html)은 카드 바둑판.
@@ -384,6 +386,7 @@ def load_articles(site):
             })
     for a in articles:
         a["geo"] = geo_info(site, a)
+        a["seo_policy"] = article_policy(a, site["lang"], DAILY_TRENDS)
     # 최신 기사가 앞에 오도록 (날짜, 오후>오전)
     # 같은 방송 안에서는 편성 순서(01, 02 …)대로
     articles.sort(key=lambda a: (a["date"], a["slot"] == "pm", -a["order"]), reverse=True)
@@ -1331,9 +1334,11 @@ class Builder:
         # 같은 글의 다른 언어판 (할머니처럼 세 나라가 같은 레시피를 번역해 올리는 브랜드): hreflang
         if site.get("translations"):
             for a in arts:
+                if a["sample"] or a["review"] or not self.base_url:
+                    continue
                 a["alternates"] = [{"lang": o["lang"], "url": self.abs_url(f"{o['base']}/{a['section']}/{a['slug']}.html")}
                                    for o in self.sites_by_prop.get(site["property"], [])
-                                   if (CONTENT / o["src"] / a["section"] / (a["slug"] + ".md")).exists()]
+                                   if public_translation(CONTENT / o["src"] / a["section"] / (a["slug"] + ".md"), date.today().isoformat())]
                 # 2026-11-17: 검색엔진 기본판(x-default) = 영어판
                 en = next((x for x in a["alternates"] if x["lang"] == "en"), None)
                 if en and len(a["alternates"]) > 1:
@@ -1344,6 +1349,7 @@ class Builder:
                       for o in self.sites_by_prop.get(site["property"], [])] if site.get("translations") else []
         L = site["labels"]
         print(f"- {site['name']} ({site['base']}): 기사 {len(arts)}개")
+        print("  SEO policy:", len(arts), "trend matches:", sum(bool(a["seo_policy"]["observed_matches"]) for a in arts))
         by_section = {s["id"]: [a for a in arts if a["section"] == s["id"]] for s in site["sections"]}
 
         # 코너별 가장 최근 날짜의 오전/오후 방송
@@ -1504,7 +1510,7 @@ class Builder:
                 if len(edition) < 2:
                     edition = []
                 self.render("article.html", a["path"],
-                            page_title=a["title"], description=a["summary"] or site["description"],
+                            page_title=a["title"], description=a["seo_policy"]["description"],
                             nav=sec["id"], section=sec, a=a, newer=newer, older=older, recent=recent,
                             edition=edition, cross=self.cross_for(site, a), FL=FLOW_LABELS.get(site["lang"]) or FLOW_LABELS.get(site["lang"][:2], FLOW_LABELS["en"]),
                             og_type="article", noindex=a["sample"] or bool(a["review"]),
