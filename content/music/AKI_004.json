@@ -1,0 +1,82 @@
+{
+ "id": "AKI_004",
+ "line": "AKI",
+ "artist": "白川アキ",
+ "artist_names": {
+  "ja": "白川アキ",
+  "ko": "시라카와 아키",
+  "en": "Aki Shirakawa"
+ },
+ "title": "冬の虹",
+ "release": "2027-01-02",
+ "genre": "J-Pop",
+ "story": {
+  "ko": "새해 첫 달, 차가운 비가 그친 도시에 걸린 겨울 무지개에서 시작해 동백·1월의 바다·새해 첫 드라이브·성에꽃·별빛 옥상을 지나 막차 뒤의 눈까지 — 얼어붙은 공기 속 작은 빛을 따라가는 시티팝 겨울 앨범.",
+  "ja": "新しい年の一月。雨あがりの街にかかる冬の虹から、寒椿、一月の海、初空のドライブ、霜の花、屋上の星空、終電のあとの雪まで。凍えた空気の中の小さな光をたどるシティポップの冬のアルバム。",
+  "en": "January in the city: from a rare winter rainbow after cold rain, through camellias, a January sea, a New Year's sunrise drive, frost flowers and rooftop stars, to snow after the last train - a city-pop winter album about small lights in cold air."
+ },
+ "tracks": [
+  {
+   "title": "冬の虹",
+   "sec": 235,
+   "yt": ""
+  },
+  {
+   "title": "寒椿",
+   "sec": 274,
+   "yt": ""
+  },
+  {
+   "title": "一月の海",
+   "sec": 247,
+   "yt": ""
+  },
+  {
+   "title": "初空ドライブ",
+   "sec": 233,
+   "yt": ""
+  },
+  {
+   "title": "霜の花",
+   "sec": 232,
+   "yt": ""
+  },
+  {
+   "title": "冬の観覧車",
+   "sec": 247,
+   "yt": ""
+  },
+  {
+   "title": "風花",
+   "sec": 252,
+   "yt": ""
+  },
+  {
+   "title": "冬の水族館",
+   "sec": 268,
+   "yt": ""
+  },
+  {
+   "title": "湯けむりの朝",
+   "sec": 270,
+   "yt": ""
+  },
+  {
+   "title": "夜明けのスケートリンク",
+   "sec": 227,
+   "yt": ""
+  },
+  {
+   "title": "冬の星図",
+   "sec": 258,
+   "yt": ""
+  },
+  {
+   "title": "終電のあとの雪",
+   "sec": 264,
+   "yt": ""
+  }
+ ],
+ "links": {},
+ "mv": {}
+}
