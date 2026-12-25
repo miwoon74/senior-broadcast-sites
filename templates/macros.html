@@ -125,7 +125,7 @@
 {% macro video(a) -%}
 {% if a.youtube %}
 {% set shorts = site.property == 'gw' %}
-<a class="video{% if shorts %} video-short{% endif %}" href="https://www.youtube.com/watch?v={{ a.youtube }}" data-yt="{{ a.youtube }}"{% if shorts %} style="--short-bg:url('https://i.ytimg.com/vi/{{ a.youtube }}/oar2.jpg'),url('https://i.ytimg.com/vi/{{ a.youtube }}/hqdefault.jpg')"{% endif %}{% if not shorts %} data-end="{{ preview_seconds }}"{% endif %} target="_blank" rel="noopener">
+<a class="video{% if shorts %} video-short{% endif %}" href="https://www.youtube.com/watch?v={{ a.youtube }}" data-yt="{{ a.youtube }}"{% if shorts %} style="--short-bg:url('https://i.ytimg.com/vi/{{ a.youtube }}/oar2.jpg'),url('https://i.ytimg.com/vi/{{ a.youtube }}/hqdefault.jpg')"{% endif %}{% if not shorts and preview_seconds %} data-end="{{ preview_seconds }}"{% endif %} target="_blank" rel="noopener">
   {% if shorts %}{# 쇼츠는 세로 썸네일(oar2), 없으면 보통 썸네일 #}
   <img src="https://i.ytimg.com/vi/{{ a.youtube }}/oar2.jpg" alt="" loading="lazy" width="270" height="480" onerror="this.onerror=null;this.src='{{ src(a) }}'">
   {% else %}
@@ -139,7 +139,7 @@
     <p class="ve-title">{{ VL.more }}</p>
     <div class="ve-grid">
     {% for v in site_videos if v.id != a.youtube %}{% if loop.index <= 3 %}
-      <a class="ve-item" href="https://www.youtube.com/shorts/{{ v.id }}" target="_blank" rel="noopener">
+      <a class="ve-item" href="{{ url(v.path) }}">
         <span class="sthumb" style="--sb:url('https://i.ytimg.com/vi/{{ v.id }}/oar2.jpg')"><img src="https://i.ytimg.com/vi/{{ v.id }}/oar2.jpg" alt="" loading="lazy" width="270" height="480" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/{{ v.id }}/hqdefault.jpg'"></span>
         <span>{{ v.title }}</span>
       </a>
@@ -151,10 +151,21 @@
     </div>
   </div>
 {% else %}
-  <div class="video-endcard" style="background-image:url('https://i.ytimg.com/vi/{{ a.youtube }}/hqdefault.jpg')">
-    <p class="ve-title">{{ VL.cont }}</p>
-    <a class="ve-main" href="https://www.youtube.com/watch?v={{ a.youtube }}&amp;t={{ preview_seconds }}s" target="_blank" rel="noopener">{{ VL.full }}</a>
-    <button type="button" class="ve-again" data-replay>{{ VL.again }}</button>
+  {# 2026-12-26: 긴 영상도 사이트에서 끝까지 재생(유튜브 시청 시간에 들어감) → 끝나면 같은 사이트의 다른 이야기로 #}
+  <div class="video-endcard ve-more">
+    <p class="ve-title">{{ VL.next }}</p>
+    <div class="ve-grid ve-wide">
+    {% for v in site_videos if v.id != a.youtube %}{% if loop.index <= 3 %}
+      <a class="ve-item" href="{{ url(v.path) }}">
+        <img src="https://i.ytimg.com/vi/{{ v.id }}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
+        <span>{{ v.title | tt }}</span>
+      </a>
+    {% endif %}{% endfor %}
+    </div>
+    <div class="ve-actions">
+      {% if site.youtube_channel %}<a class="ve-main" href="{{ site.youtube_channel }}?sub_confirmation=1" target="_blank" rel="noopener">{{ VL.sub }}</a>{% endif %}
+      <button type="button" class="ve-again" data-replay>{{ VL.again }}</button>
+    </div>
   </div>
 {% endif %}
 </template>

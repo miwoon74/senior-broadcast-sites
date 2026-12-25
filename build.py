@@ -1005,25 +1005,25 @@ GW_PHOTO_LABEL = {"ko": "사진", "ja": "写真", "en": "Photo", "zh-CN": "图�
 PROMO_LABELS = {"ko": "이런 이야기도 있어요", "ja": "こちらもどうぞ", "en": "You might also like",
                 "zh-CN": "推荐阅读", "zh-TW": "推薦閱讀", "es": "También te puede interesar",
                 "fr": "À découvrir aussi", "de": "Auch interessant", "ru": "Вам может быть интересно"}
-PREVIEW_SECONDS = 45
+PREVIEW_SECONDS = 0   # 2026-12-26 사용자: 사이트에서 봐도 유튜브 시청 시간에 들어감 → 끝까지 재생(맛보기 끝)
 VIDEO_LABELS = {
-    "ko": {"cont": "미리 보기는 여기까지입니다", "full": "전체 영상은 유튜브에서 보기", "again": "처음부터 다시 보기",
+    "ko": {"next": "다른 이야기도 보세요", "sub": "유튜브에서 구독하기", "cont": "미리 보기는 여기까지입니다", "full": "전체 영상은 유튜브에서 보기", "again": "처음부터 다시 보기",
            "more": "다른 레시피도 보세요", "channel": "채널에서 레시피 더 보기"},
-    "ja": {"cont": "続きはYouTubeで", "full": "続きをYouTubeで見る", "again": "もう一度見る",
+    "ja": {"next": "ほかのニュースもどうぞ", "sub": "YouTubeでチャンネル登録", "cont": "続きはYouTubeで", "full": "続きをYouTubeで見る", "again": "もう一度見る",
            "more": "ほかのレシピもどうぞ", "channel": "チャンネルでレシピをもっと見る"},
-    "en": {"cont": "That's the preview", "full": "Watch the full video on YouTube", "again": "Watch again",
+    "en": {"next": "More stories to watch", "sub": "Subscribe on YouTube", "cont": "That's the preview", "full": "Watch the full video on YouTube", "again": "Watch again",
            "more": "More recipes to try", "channel": "More recipes on our channel"},
-    "zh-CN": {"cont": "预览到此结束", "full": "在YouTube观看完整视频", "again": "重新观看",
+    "zh-CN": {"next": "再看看其他内容", "sub": "在YouTube订阅", "cont": "预览到此结束", "full": "在YouTube观看完整视频", "again": "重新观看",
               "more": "再看看其他食谱", "channel": "在频道观看更多食谱（英语）"},
-    "zh-TW": {"cont": "預覽到此結束", "full": "在YouTube觀看完整影片", "again": "重新觀看",
+    "zh-TW": {"next": "再看看其他內容", "sub": "在YouTube訂閱", "cont": "預覽到此結束", "full": "在YouTube觀看完整影片", "again": "重新觀看",
               "more": "再看看其他食譜", "channel": "在頻道觀看更多食譜（英語）"},
-    "es": {"cont": "Fin del avance", "full": "Ver el video completo en YouTube", "again": "Ver de nuevo",
+    "es": {"next": "Más para ver", "sub": "Suscríbete en YouTube", "cont": "Fin del avance", "full": "Ver el video completo en YouTube", "again": "Ver de nuevo",
            "more": "Más recetas para probar", "channel": "Más recetas en nuestro canal (en inglés)"},
-    "fr": {"cont": "Fin de l'aperçu", "full": "Voir la vidéo complète sur YouTube", "again": "Revoir",
+    "fr": {"next": "À voir aussi", "sub": "S'abonner sur YouTube", "cont": "Fin de l'aperçu", "full": "Voir la vidéo complète sur YouTube", "again": "Revoir",
            "more": "D'autres recettes à essayer", "channel": "Plus de recettes sur notre chaîne (en anglais)"},
-    "de": {"cont": "Ende der Vorschau", "full": "Ganzes Video auf YouTube ansehen", "again": "Nochmal ansehen",
+    "de": {"next": "Mehr ansehen", "sub": "Auf YouTube abonnieren", "cont": "Ende der Vorschau", "full": "Ganzes Video auf YouTube ansehen", "again": "Nochmal ansehen",
            "more": "Weitere Rezepte", "channel": "Mehr Rezepte auf unserem Kanal (auf Englisch)"},
-    "ru": {"cont": "Конец превью", "full": "Смотреть видео целиком на YouTube", "again": "Посмотреть снова",
+    "ru": {"next": "Смотрите также", "sub": "Подписаться на YouTube", "cont": "Конец превью", "full": "Смотреть видео целиком на YouTube", "again": "Посмотреть снова",
            "more": "Другие рецепты", "channel": "Больше рецептов на нашем канале (на английском)"},
 }
 
@@ -1383,7 +1383,7 @@ class Builder:
         for x in arts:   # 영상 끝에 보여 줄 같은 사이트의 다른 영상(최신순, 예시·검수 대기 제외)
             if x.get("youtube") and not x["sample"] and not x["review"] and x["youtube"] not in seen:
                 seen.add(x["youtube"])
-                site_videos.append({"id": x["youtube"], "title": x["title"]})
+                site_videos.append({"id": x["youtube"], "title": x["title"], "path": x["path"]})
         common = dict(site=site, L=L, sections=[x for i, x in enumerate(site["sections"]) if i == 0 or by_section.get(x["id"])], all_articles=arts, lang_sites=lang_sites,
                       site_videos=site_videos[:8], preview_seconds=PREVIEW_SECONDS,
                       promo_pool=[x for x in arts if x["thumb"] and not x["sample"] and not x["review"]][:24],
