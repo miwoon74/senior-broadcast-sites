@@ -1,0 +1,70 @@
+{
+ "id": "BLT_04",
+ "line": "BLT",
+ "artist": "Blue Lantern Trio",
+ "artist_names": {
+  "ko": "블루 랜턴 트리오"
+ },
+ "title": "Snowfall Jazz",
+ "release": "2027-01-08",
+ "genre": "Jazz",
+ "story": {
+  "ko": "블루 랜턴 트리오의 새 앨범 「Snowfall Jazz」, 10곡.",
+  "ja": "Blue Lantern Trioのアルバム『Snowfall Jazz』、全10曲。",
+  "en": "“Snowfall Jazz” by Blue Lantern Trio: 10 songs."
+ },
+ "tracks": [
+  {
+   "title": "Snow on the Sill",
+   "sec": 210,
+   "yt": ""
+  },
+  {
+   "title": "White Lanterns",
+   "sec": 185,
+   "yt": ""
+  },
+  {
+   "title": "December Postcard",
+   "sec": 196,
+   "yt": ""
+  },
+  {
+   "title": "Frozen River",
+   "sec": 216,
+   "yt": ""
+  },
+  {
+   "title": "Snowflake Letters",
+   "sec": 193,
+   "yt": ""
+  },
+  {
+   "title": "Fireplace at Dusk",
+   "sec": 205,
+   "yt": ""
+  },
+  {
+   "title": "Footprints in White",
+   "sec": 199,
+   "yt": ""
+  },
+  {
+   "title": "The Silent Station",
+   "sec": 190,
+   "yt": ""
+  },
+  {
+   "title": "Frosted Glass",
+   "sec": 197,
+   "yt": ""
+  },
+  {
+   "title": "Winter Blue Hour",
+   "sec": 212,
+   "yt": ""
+  }
+ ],
+ "links": {},
+ "mv": {}
+}
