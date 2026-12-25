@@ -534,6 +534,12 @@ Claude 제안: 도메인만은 기사 쌓기 시작 시점으로 앞당기기 (�
 - 고장 난 Vol.2(mZobRrt82Uo, 한 달째 '처리 중'·길이 0) 유튜브에서 삭제 → 같은 파일 다시 올리기(오늘 20:00 JST 공개, 예전 기록은 `*_deleted_20261215.json`).
 - 지운 것: ControlTower 의 지난 장애 대응 임시 폴더 tmp_oncall* 25개(74MB)·오늘 임시 파일.
 
+## 노래 모음이 안 올라가던 원인 (2026-12-26 사용자 "수정해줘")
+- Vol.11(aalr8rsHF9s): 12/15 첫 업로드가 중간에 끊겨 유튜브에 빈 자리(처리 중·길이 0)만 남음 → 다시 올릴 때 `upload._same_on_channel` 이 같은 제목이면 처리 상태를 안 보고 완성본으로 받아들임(recovered_existing_same_title) → 11일째 재생 안 되는 공개 영상. 예전 Vol.2 도 같은 원인.
+- 고침(노예2 `publisher\upload.py`, 백업 `upload_backup_20261226_samecheck.py`): 같은 제목 영상은 유튜브 처리 '성공'일 때만 받아들임, 실패·6시간 넘게 처리 중이면 `SAME_TITLE_BROKEN`·`SAME_TITLE_STUCK` 로그 남기고 다시 올림, 6시간 안 처리 중이면 `SAME_TITLE_PROCESSING_WAIT`(기록 안 하고 기다림). 실제 채널 시험: Vol.10 받아들임, Vol.11 거부.
+- 멈춘 Vol.11 유튜브에서 지움(기록 `*_deleted_20261226.json`) → 같은 파일 다시 올림(예약 시각 지나 바로 공개). Vol.12(12/13~16) 는 승인 없이 멈춰 있었음 → 승인(12/26 20:00 공개). 업로드는 노예2 업로드 작업이 처리.
+- Vol.3~8 은 재료가 지워져 못 만듦(12/15 보관 12일로 고침).
+
 ## 음반 광고·듣기 페이지 (2026-12-16 사용자 "사이트 광고 칸에 음반 광고, 관심 있으면 와서 듣고 수익으로 연결")
 - 목적: 운영 중인 사이트 방문객을 우리 음반으로. 수익은 **유튜브 Topic 곡 영상**(디토 → 유튜브 뮤직, 사이트에 끼워 넣어 재생해도 디토로 정산)과 음악 앱 재생에서 남. 사이트 서버에서 음원을 직접 틀지 않음(수익 0).
 - 앨범 하나 = `content/music/<앨범 id>.json`(가수 줄 line·제목·발매일·이야기 ko/ja/en·곡 목록 tracks[{title,sec,yt}]·음악 앱 links·뮤비 mv{yt,title,from}) + 표지 `static/music/<앨범 id>.jpg`(800px). 코드 `music.py`(라벨 9개 언어·보이기 규칙·MusicAlbum 구조화 데이터), 템플릿 `music.html`·`music_list.html`, macros `music_ad`·`album_card`.
