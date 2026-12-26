@@ -1,0 +1,82 @@
+{
+ "id": "AKI_005",
+ "line": "AKI",
+ "artist": "白川アキ",
+ "artist_names": {
+  "ja": "白川アキ",
+  "ko": "시라카와 아키",
+  "en": "Aki Shirakawa"
+ },
+ "title": "冬の花火",
+ "release": "2027-01-09",
+ "genre": "J-Pop",
+ "story": {
+  "ko": "얼어붙은 바닷가에 오르는 겨울 불꽃놀이에서 시작해 나나쿠사 아침, 차가운 달, 맑은 겨울 강변, 눈 오는 도서관, 대한의 촛불, 살얼음, 2월의 초콜릿, 창가의 히아신스, 눈이 비로 바뀌는 밤, 봄의 첫 바람까지 — 가장 추운 계절을 작은 빛을 켜며 봄 창가로 걸어가는 시티팝 겨울 앨범.",
+  "ja": "凍てつく浜の冬の花火から、七草の朝、寒月、冬晴れ、雪の図書館、大寒のキャンドル、薄氷、二月のチョコレート、窓辺のヒヤシンス、雪が雨に変わる夜、春一番まで。いちばん寒い季節に小さな光をともして春を待つシティポップの冬アルバム。",
+  "en": "From winter fireworks over a frozen bay, through a quiet New Year morning, a cold moon, a clear January ride, a snowy library, candles on the coldest night, thin ice, February chocolate and a window hyacinth, to snow turning into rain and the first spring wind - a city-pop winter album about small lights on the way to spring."
+ },
+ "tracks": [
+  {
+   "title": "冬の花火",
+   "sec": 290,
+   "yt": ""
+  },
+  {
+   "title": "七草の朝",
+   "sec": 239,
+   "yt": ""
+  },
+  {
+   "title": "寒月",
+   "sec": 253,
+   "yt": ""
+  },
+  {
+   "title": "冬晴れ",
+   "sec": 223,
+   "yt": ""
+  },
+  {
+   "title": "雪の図書館",
+   "sec": 232,
+   "yt": ""
+  },
+  {
+   "title": "大寒のキャンドル",
+   "sec": 262,
+   "yt": ""
+  },
+  {
+   "title": "薄氷",
+   "sec": 249,
+   "yt": ""
+  },
+  {
+   "title": "ほどけるチョコレート",
+   "sec": 235,
+   "yt": ""
+  },
+  {
+   "title": "窓辺のヒヤシンス",
+   "sec": 250,
+   "yt": ""
+  },
+  {
+   "title": "雪が雨に変わる夜",
+   "sec": 257,
+   "yt": ""
+  },
+  {
+   "title": "春一番",
+   "sec": 257,
+   "yt": ""
+  },
+  {
+   "title": "春を待つ窓",
+   "sec": 245,
+   "yt": ""
+  }
+ ],
+ "links": {},
+ "mv": {}
+}
