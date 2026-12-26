@@ -1,7 +1,7 @@
 import json, tempfile, unittest
 from datetime import datetime, timezone
 from pathlib import Path
-from seo_geo_policy import article_policy, load_trends, public_translation
+from seo_geo_policy import article_policy, load_trends, public_translation, cross_recommendations
 class Test(unittest.TestCase):
  def setUp(self):
   self.a={"title":"Apollo 11 Moon Landing","summary":"","body_html":"<p>Apollo 11 brought astronauts to the Moon in 1969.</p>","tags":["Apollo 11"]}
@@ -31,4 +31,17 @@ class Test(unittest.TestCase):
    self.assertFalse(public_translation(p,"2026-12-21"))
    p.write_text("---\ntitle: test\n---\nbody")
    self.assertTrue(public_translation(p,"2026-12-21"))
+ def test_cross_unrelated(self):
+  pool=[dict(property="gw",tags={"recipe"},date="2026-12-27",slot="am")]
+  self.assertEqual(cross_recommendations(self.a,pool,"tm"),[])
+ def test_cross_relevant(self):
+  pool=[dict(property="gw",tags={"apollo 11"},date="2026-12-25",slot="am"),dict(property="gw",tags={"recipe"},date="2026-12-27",slot="pm"),dict(property="tm",tags={"Apollo 11"},date="2026-12-27",slot="am")]
+  rec=cross_recommendations(self.a,pool,"tm")
+  self.assertEqual(len(rec),1)
+  self.assertEqual(rec[0]["date"],"2026-12-25")
+  self.assertTrue(rec[0]["matched"])
+ def test_cross_no_tags_or_review(self):
+  pool=[dict(property="gw",tags={"Apollo 11"},date="2026-12-27",slot="am")]
+  self.assertEqual(cross_recommendations({"tags":[]},pool,"tm"),[])
+  self.assertEqual(cross_recommendations(dict(self.a,review="pending"),pool,"tm"),[])
 if __name__=="__main__":unittest.main()

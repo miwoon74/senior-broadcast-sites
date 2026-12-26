@@ -92,3 +92,26 @@ def public_translation(path, today):
                 k,v=line.split(":",1);meta[k.strip()]=v.strip().strip('"').strip("'")
         return not (meta.get("sample","").lower()=="true" or meta.get("review") or meta.get("wait_video") or (meta.get("hold_until") and meta["hold_until"]>today))
     except OSError: return False
+
+
+def cross_recommendations(article, candidates, property_id, limit=2):
+    """Only recommend same-language candidates with an explicit shared source tag."""
+    if article.get("sample") or article.get("review") or limit <= 0:
+        return []
+    def tags(values):
+        return {norm(t) for t in values if isinstance(t,str) and len(norm(t))>=3}
+    mine=tags(article.get("tags",[]))
+    if not mine:
+        return []
+    best={}
+    for candidate in candidates:
+        brand=candidate["property"]
+        if brand==property_id:
+            continue
+        shared=mine & tags(candidate.get("tags",[]))
+        if not shared:
+            continue
+        score=(len(shared),candidate["date"],candidate["slot"]=="pm")
+        if brand not in best or score>best[brand][0]:
+            best[brand]=(score,dict(candidate,matched=True))
+    return [item for _,item in sorted(best.values(),key=lambda x:x[0],reverse=True)[:limit]]
