@@ -26,7 +26,7 @@ from markdown.extensions.toc import slugify_unicode
 from html import unescape
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "tools"))
-from seo_geo_policy import article_policy, load_trends, public_translation
+from seo_geo_policy import article_policy, load_trends, public_translation, cross_recommendations
 from charts import render_charts  # noqa: E402  기사 속 ```chart``` 블록 → 그래프
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
@@ -1294,20 +1294,7 @@ class Builder:
         return out
 
     def cross_for(self, site, a, limit=2):
-        """주제 꼬리표가 겹치는 옆 브랜드 글 → 없으면 그 브랜드의 최신 글 (브랜드마다 1개, 빈칸 없음)."""
-        picks = []
-        mine = set(a["tags"])
-        by_brand = {}
-        for c in self.cross.get(site["lang"], []):
-            if c["property"] == site["property"]:
-                continue
-            by_brand.setdefault(c["property"], []).append(c)
-        for prop, items in by_brand.items():
-            scored = sorted(items, key=lambda c: (len(mine & c["tags"]), c["date"], c["slot"] == "pm"), reverse=True)
-            best = scored[0]
-            picks.append(dict(best, matched=bool(mine & best["tags"])))
-        picks.sort(key=lambda c: (c["matched"], c["date"]), reverse=True)
-        return picks[:limit]
+        return cross_recommendations(a, self.cross.get(site["lang"], []), site["property"], limit)
 
     def make_network(self):
         """같은 언어의 다른 브랜드 사이트로 오가는 버튼 (시니어뉴스 ↔ 과거뉴스 ↔ 할머니).
